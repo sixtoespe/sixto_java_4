@@ -26,8 +26,8 @@ class Battle {
     // the 3D engine's character number for every menu choice (0-based position in HEROES / VILLAINS)
     static HERO_IDS = [0, 1, 2, 6, 7, 8, 9, 10];
     static VILLAIN_IDS = [3, 4, 5, 11, 12, 13, 14, 15];
-    static WEAPONS = [VibraniumShield, RepulsorGauntlet, Mjolnir];
-    static ARMOURS = [NanoSuit, VibraniumWeave, Hulkbuster];
+    static WEAPONS = [VibraniumShield, RepulsorGauntlet, Mjolnir, VibraniumClaws, Stormbreaker, MysticStaff, WebShooters, VibraniumSpear];
+    static ARMOURS = [NanoSuit, VibraniumWeave, Hulkbuster, AsgardianPlate, KineticHabit, TacticalKevlar, SorcererMantle, AdamantiumPlating];
 
     // 3D engine, sound and scenery
     static engine; static audio; static scene;
@@ -70,7 +70,7 @@ class Battle {
         const pick = (box, key) => e => {
             const card = e.target.closest('.card');
             if (!card) return;
-            const choice = vlad.val(card.dataset.n, this.minChoice, key === 'h' ? this.HEROES.length : this.maxChoice);
+            const choice = vlad.val(card.dataset.n, this.minChoice, key === 'h' ? this.HEROES.length : key === 'w' ? this.WEAPONS.length : this.ARMOURS.length);
             if (choice !== 0) {
                 this.picks[key] = choice;
                 ink.markPick(box, card);
@@ -134,9 +134,9 @@ class Battle {
         const a = this.audio;
         const weaponOf = s => (s === 0 ? this.hWeapon : this.vWeapon);
         switch (code) {
-            case EV.SWING: if (this.busy) { a.swing(weaponOf(slot) && weaponOf(slot).getType() === 'Mjolnir'); } break;
-            case EV.FIRE: // val = weapon: 1 repulsor gauntlet -> laser, otherwise a throw
-                if (val === 1) { a.laser(); } else { a.throwSound(); }
+            case EV.SWING: if (this.busy) { a.swing(!!weaponOf(slot) && ['Mjolnir', 'Stormbreaker'].includes(weaponOf(slot).getType())); } break;
+            case EV.FIRE: // val = weapon: 1 gauntlet, 5 staff, 6 web shooters -> laser, otherwise a throw
+                if ([1, 5, 6].includes(val)) { a.laser(); } else { a.throwSound(); }
                 break;
             case EV.HIT: a.hit(val); if (slot === 0) a.heroHurt(); else a.villainHurt(); break;
             case EV.MISS: a.miss(); break;
@@ -158,7 +158,7 @@ class Battle {
         this.isHeroTurn = !this.isHeroTurn;
 
         //===== Villain Setup =====>>
-        this.villainPicks = {h: randNum.nextInt(this.VILLAINS.length) + 1, w: randNum.nextInt(3) + 1, a: randNum.nextInt(3) + 1};
+        this.villainPicks = {h: randNum.nextInt(this.VILLAINS.length) + 1, w: randNum.nextInt(this.WEAPONS.length) + 1, a: randNum.nextInt(this.ARMOURS.length) + 1};
         this.createWarrior(this.villainPicks.h);
         this.createWeapon(this.villainPicks.w);
         this.createArmour(this.villainPicks.a);
@@ -325,41 +325,15 @@ class Battle {
     } // createWarrior()
 
     static createWeapon(choice) {
-        switch (choice) {
-            case 1: // vibranium shield
-                if (this.isHeroTurn) this.hWeapon = new VibraniumShield();
-                else this.vWeapon = new VibraniumShield();
-                break;
-            case 2: // repulsor gauntlet
-                if (this.isHeroTurn) this.hWeapon = new RepulsorGauntlet();
-                else this.vWeapon = new RepulsorGauntlet();
-                break;
-            case 3: // mjolnir
-                if (this.isHeroTurn) this.hWeapon = new Mjolnir();
-                else this.vWeapon = new Mjolnir();
-                break;
-            default:
-                break;
-        } // switch
+        if (choice < 1 || choice > this.WEAPONS.length) return; // oops
+        if (this.isHeroTurn) this.hWeapon = new this.WEAPONS[choice - 1]();
+        else this.vWeapon = new this.WEAPONS[choice - 1]();
     } // createWeapon()
 
     static createArmour(choice) {
-        switch (choice) {
-            case 1: // nano suit
-                if (this.isHeroTurn) this.hArmour = new NanoSuit();
-                else this.vArmour = new NanoSuit();
-                break;
-            case 2: // vibranium weave
-                if (this.isHeroTurn) this.hArmour = new VibraniumWeave();
-                else this.vArmour = new VibraniumWeave();
-                break;
-            case 3: // hulkbuster
-                if (this.isHeroTurn) this.hArmour = new Hulkbuster();
-                else this.vArmour = new Hulkbuster();
-                break;
-            default:
-                break;
-        } // switch
+        if (choice < 1 || choice > this.ARMOURS.length) return; // oops
+        if (this.isHeroTurn) this.hArmour = new this.ARMOURS[choice - 1]();
+        else this.vArmour = new this.ARMOURS[choice - 1]();
     } // createArmour()
 } // class
 

@@ -107,6 +107,105 @@ fn glow(a: usize, f: f32) {
     else { emis(0.45 * k, 0.80 * k, 1.0 * k); }
 }
 
+
+// ---------- armours 3..7: 3 Asgardian plate, 4 kinetic habit, 5 tactical kevlar, 6 sorcerer's mantle, 7 adamantium plating ----------
+fn plate_n(a: usize, f: f32) {
+    let d = 0.5 + 0.5 * f;
+    if a == 3 { mat(0.58 * d, 0.61 * d, 0.68 * d, 1.1, 5, 0.6); }
+    else if a == 4 { mat(0.05 * d, 0.05 * d, 0.07 * d, 0.7, 4, 0.7); }
+    else if a == 5 { mat(0.25 * d, 0.30 * d, 0.19 * d, 0.4, 3, 0.4); }
+    else if a == 6 { mat(0.62 * d, 0.08 * d, 0.10 * d, 0.3, 3, 0.4); }
+    else { mat(0.78 * d, 0.80 * d, 0.84 * d, 1.2, 5, 0.6); }
+}
+fn trim_n(a: usize, f: f32) {
+    let k = 0.25 + 0.75 * f;
+    if a == 3 || a == 6 { gold(); }
+    else if a == 4 { mat(0.9, 0.9, 1.0, 0.9, 5, 0.5); emis(0.7 * k, 0.7 * k, 0.95 * k); }
+    else if a == 5 { rgb(0.10, 0.08, 0.06, 0.3); }
+    else { mat(1.0, 0.6, 0.1, 0.9, 5, 0.5); emis(1.0 * k, 0.5 * k, 0.05 * k); }
+}
+fn ar_head(a: usize, f: f32) {
+    plate_n(a, f);
+    if a == 3 {
+        ellip(0.0, 0.12, -0.04, 0.3, 0.24, 0.3);
+        spike(-0.27, 0.17, 0.0, 1.2, 0.0, 0.04, 0.22); spike(0.27, 0.17, 0.0, -1.2, 0.0, 0.04, 0.22);
+        gold(); ring(0.0, 0.18, 0.0, 0.31, 0.31);
+    } else if a == 4 {
+        trim_n(a, f); ring(0.0, -0.27, 0.0, 0.2, 0.2);
+    } else if a == 5 {
+        ellip(0.0, 0.15, -0.02, 0.3, 0.2, 0.3);
+        rgb(0.1, 0.1, 0.1, 0.3); blk(0.0, 0.2, 0.27, 0.2, 0.04, 0.03);
+    } else if a == 6 {
+        blk8(0.0, -0.22, -0.17, 0.34, 0.3, 0.06);
+        gold(); ring(0.0, -0.27, 0.0, 0.24, 0.24);
+    } else {
+        ellip(0.0, 0.13, -0.05, 0.315, 0.25, 0.315);
+        trim_n(a, f); ring(0.0, 0.19, 0.0, 0.32, 0.32);
+    }
+}
+fn ar_torso(a: usize, f: f32, bk: f32) {
+    plate_n(a, f);
+    if a == 3 {
+        blk8(0.0, 0.88, 0.06 * bk, 0.46 * bk, 0.4, 0.29 * bk);
+        blk8(0.0, 0.4, 0.04, 0.3 * bk, 0.25, 0.2 * bk);
+        gold(); m_push(); m_translate(0.0, 0.92, 0.33 * bk); ball(0.07); m_pop();
+        blk(-0.17 * bk, 1.0, 0.33 * bk, 0.05, 0.05, 0.02); blk(0.17 * bk, 1.0, 0.33 * bk, 0.05, 0.05, 0.02);
+        blk(0.0, 0.2, 0.22 * bk, 0.3 * bk, 0.04, 0.02);
+    } else if a == 4 {
+        blk8(0.0, 0.88, 0.05 * bk, 0.4 * bk, 0.4, 0.27 * bk);
+        trim_n(a, f);
+        blk(0.0, 0.7, 0.3 * bk, 0.012, 0.36, 0.01);
+        blk(-0.14 * bk, 0.98, 0.3 * bk, 0.1, 0.012, 0.01); blk(0.14 * bk, 0.98, 0.3 * bk, 0.1, 0.012, 0.01);
+        blk(-0.1 * bk, 0.5, 0.2 * bk, 0.012, 0.18, 0.01); blk(0.1 * bk, 0.5, 0.2 * bk, 0.012, 0.18, 0.01);
+    } else if a == 5 {
+        blk8(0.0, 0.9, 0.08 * bk, 0.41 * bk, 0.38, 0.27 * bk);
+        blk8(-0.2 * bk, 0.7, 0.3 * bk, 0.09, 0.07, 0.05); blk8(0.0, 0.7, 0.3 * bk, 0.09, 0.07, 0.05); blk8(0.2 * bk, 0.7, 0.3 * bk, 0.09, 0.07, 0.05);
+        trim_n(a, f);
+        blk(-0.3 * bk, 1.1, 0.0, 0.05, 0.04, 0.25); blk(0.3 * bk, 1.1, 0.0, 0.05, 0.04, 0.25);
+        blk(0.0, 0.3, 0.2 * bk, 0.32 * bk, 0.04, 0.03);
+    } else if a == 6 {
+        blk8(0.0, 0.9, 0.05 * bk, 0.43 * bk, 0.4, 0.28 * bk);
+        blk(0.0, 0.6, 0.28 * bk, 0.3 * bk, 0.4, 0.02);
+        gold(); ring(0.0, 0.94, 0.3 * bk, 0.09, 0.03); blk(0.0, 0.3, 0.22 * bk, 0.3 * bk, 0.04, 0.02);
+        gem(0.2, 1.0, 0.4); m_push(); m_translate(0.0, 0.94, 0.31 * bk); ball(0.05); m_pop();
+    } else {
+        blk8(0.0, 0.88, 0.06 * bk, 0.52 * bk, 0.44, 0.34 * bk);
+        blk8(0.0, 0.58, 0.04, 0.4 * bk, 0.09, 0.24 * bk); blk8(0.0, 0.4, 0.04, 0.38 * bk, 0.09, 0.24 * bk); blk8(0.0, 0.22, 0.04, 0.36 * bk, 0.09, 0.24 * bk);
+        trim_n(a, f);
+        blk(0.0, 0.7, 0.4 * bk, 0.012, 0.4, 0.01); blk(0.0, 0.98, 0.4 * bk, 0.3 * bk, 0.012, 0.01);
+        m_push(); m_translate(0.0, 0.84, 0.42 * bk); ball(0.06); m_pop();
+    }
+}
+fn ar_shoulder(a: usize, f: f32, side: f32, bk: f32) {
+    plate_n(a, f);
+    if a == 3 { ellip(side * 0.06, 0.07, 0.0, 0.24 * bk, 0.15, 0.23 * bk); gold(); ring(side * 0.06, 0.0, 0.0, 0.24 * bk, 0.23 * bk); }
+    else if a == 4 { ellip(side * 0.04, 0.05, 0.0, 0.19 * bk, 0.1, 0.18 * bk); trim_n(a, f); ring(side * 0.04, 0.0, 0.0, 0.19 * bk, 0.18 * bk); }
+    else if a == 5 { ellip(side * 0.04, 0.05, 0.0, 0.19 * bk, 0.1, 0.18 * bk); trim_n(a, f); blk(side * 0.04, 0.12, 0.0, 0.1, 0.02, 0.18); }
+    else if a == 6 { ellip(side * 0.08, 0.06, 0.0, 0.28 * bk, 0.14, 0.26 * bk); gold(); ring(side * 0.08, 0.0, 0.0, 0.28 * bk, 0.26 * bk); }
+    else { ellip(side * 0.1, 0.1, 0.0, 0.3 * bk, 0.2, 0.28 * bk); trim_n(a, f); ring(side * 0.1, 0.0, 0.0, 0.3 * bk, 0.28 * bk); }
+}
+fn ar_limb(a: usize, f: f32, bk: f32, part: i32) {
+    plate_n(a, f);
+    let r = if a == 3 { 0.17 } else if a == 4 { 0.145 } else if a == 5 { 0.15 } else if a == 6 { 0.16 } else { 0.21 };
+    if part == 0 { limb_at(-0.1, r * bk, 0.34); }
+    else {
+        limb_at(-0.05, (r + 0.01) * bk, 0.4);
+        trim_n(a, f); ring(0.0, -0.4, 0.0, (r + 0.012) * bk, (r + 0.012) * bk);
+    }
+}
+fn ar_leg(a: usize, f: f32, bk: f32, part: i32) {
+    if a == 6 { return; }
+    plate_n(a, f);
+    let r = if a == 3 { 0.2 } else if a == 4 { 0.185 } else if a == 5 { 0.2 } else { 0.25 };
+    if part == 0 { limb_at(-0.05, r * bk, 0.5); }
+    else {
+        limb_at(-0.1, (r - 0.02) * bk, 0.5);
+        trim_n(a, f);
+        if a == 5 { ring(0.0, 0.0, 0.0, (r + 0.01) * bk, (r + 0.01) * bk); } else { ring(0.0, -0.5, 0.0, (r - 0.015) * bk, (r - 0.015) * bk); }
+    }
+}
+pub fn is_beam(w: usize) -> bool { w == 1 || w == 5 || w == 6 }
+
 // ---------- weapons ----------
 pub fn shield_model() {
     // axis = +Y (outward face is the top). radius 0.85
@@ -136,6 +235,60 @@ pub fn hammer_model() {
     gold();
     cyl(0.0, -0.5, 0.0, 0.07, 0.05);
     ball(0.08);
+}
+
+pub fn claws_model() {
+    // Vibranium claws: three blades from the fist, pointing along -Y
+    rgb(0.12, 0.10, 0.14, 0.4); blk(0.0, 0.0, 0.07, 0.11, 0.05, 0.05);
+    steel();
+    spike(-0.07, -0.04, 0.07, 3.14159, 0.0, 0.032, 0.8);
+    spike(0.0, -0.04, 0.07, 3.14159, 0.0, 0.032, 0.9);
+    spike(0.07, -0.04, 0.07, 3.14159, 0.0, 0.032, 0.8);
+    mat(0.55, 0.3, 1.0, 1.0, 5, 0.5); emis(0.25, 0.1, 0.5);
+    blk(0.0, -0.6, 0.07, 0.008, 0.02, 0.008);
+}
+pub fn axe_model() {
+    // Stormbreaker: long handle, broad double blade, blue rune glow
+    unsafe { mat(0.20, 0.13, 0.08, 0.4, 3, 0.4); }
+    cyl(0.0, -1.4, 0.0, 0.05, 1.7);
+    steel();
+    mat(0.78, 0.80, 0.9, 1.1, 5, 0.6); ellip(0.3, -1.25, 0.0, 0.32, 0.3, 0.04);
+    ellip(-0.2, -1.25, 0.0, 0.2, 0.22, 0.04);
+    unsafe { mat(0.42, 0.45, 0.52, 1.0, 5, 0.5); }
+    blk(0.0, -1.25, 0.0, 0.07, 0.12, 0.06);
+    spike(0.0, -1.35, 0.0, 3.14159, 0.0, 0.05, 0.22);
+    glowc(0.3, 0.6, 1.0); m_push(); m_translate(0.3, -1.25, 0.05); ball(0.045); m_pop();
+    gold(); cyl(0.0, -0.5, 0.0, 0.065, 0.05);
+}
+pub fn staff_model() {
+    // mystic staff: brass shaft and a ring with a glowing core
+    gold();
+    cyl(0.0, -1.7, 0.0, 0.04, 2.0);
+    ring(0.0, -1.75, 0.0, 0.22, 0.04);
+    glowc(1.0, 0.55, 0.12); m_push(); m_translate(0.0, -1.75, 0.0); ball(0.09); m_pop();
+    gold(); cyl(0.0, -0.5, 0.0, 0.06, 0.05);
+}
+pub fn spear_model() {
+    // vibranium spear: long shaft and a steel head
+    unsafe { mat(0.16, 0.12, 0.10, 0.4, 3, 0.4); }
+    cyl(0.0, -1.8, 0.0, 0.04, 2.1);
+    steel();
+    spike(0.0, -1.78, 0.0, 3.14159, 0.0, 0.07, 0.55);
+    gold(); cyl(0.0, -1.76, 0.0, 0.055, 0.04);
+    mat(0.55, 0.3, 1.0, 1.0, 5, 0.5); emis(0.25, 0.1, 0.5);
+    blk(0.0, -0.5, 0.0, 0.06, 0.012, 0.06);
+}
+fn shooter_hand(s: usize) {
+    // web shooter strapped on the wrist
+    unsafe {
+        let ch = CHARGE[s];
+        rgb(0.62, 0.62, 0.68, 0.7);
+        m_push(); m_translate(0.0, 0.1, 0.0); m_scale(0.18, 0.12, 0.18); draw_mesh(M_LIMB); m_pop();
+        rgb(0.15, 0.15, 0.18, 0.5);
+        ellip(0.0, 0.05, 0.1, 0.07, 0.09, 0.06);
+        mat(0.95, 0.97, 1.0, 1.0, 5, 0.5); emis(0.5 + ch, 0.5 + ch, 0.6 + ch * 0.4);
+        m_push(); m_translate(0.0, -0.08, 0.12); ball(0.04 + 0.04 * ch); m_pop();
+    }
 }
 fn gauntlet_hand(s: usize) {
     unsafe {
@@ -368,6 +521,7 @@ fn head(c: usize, s: usize) {
             gold(); blk8(0.0, 0.4, -0.04, 0.04, 0.09, 0.28);
         }
         if a == 0 { glow(0, f); rgb(0.1, 0.1, 0.12, 0.9); ring(0.0, -0.27, 0.0, 0.26, 0.26); }
+        if a >= 3 { ar_head(a, f); }
         m_pop();
     }
 }
@@ -406,6 +560,7 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
         if a == 0 { plate(0, f); ellip(side * 0.04, 0.05, 0.0, 0.2 * bk, 0.12, 0.19 * bk); glow(0, f); ring(side * 0.04, 0.0, 0.0, 0.2 * bk, 0.19 * bk); }
         if a == 1 { plate(1, f); ellip(side * 0.06, 0.07, 0.0, 0.25 * bk, 0.17, 0.24 * bk); gold(); ring(side * 0.06, 0.0, 0.0, 0.25 * bk, 0.24 * bk); }
         if a == 2 { plate(2, f); ellip(side * 0.1, 0.1, 0.0, 0.34 * bk, 0.24, 0.32 * bk); gold(); ring(side * 0.1, 0.0, 0.0, 0.34 * bk, 0.32 * bk); }
+        if a >= 3 { ar_shoulder(a, f, side, bk); }
         m_rotz(side * roll);
         m_rotx(-pitch);
         // upper arm with a biceps bulge
@@ -414,6 +569,7 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
         if bk > 1.1 { ellip(0.0, -0.22, 0.045, 0.125 * bk, 0.21, 0.115 * bk); }
         if a == 1 { plate(1, f); limb_at(-0.1, 0.18 * bk, 0.3); }
         if a == 2 { plate(2, f); limb_at(-0.05, 0.2 * bk, 0.4); }
+        if a >= 3 { ar_limb(a, f, bk, 0); }
         m_translate(0.0, -0.6, 0.0);
         m(4);
         ball(0.12 * bk);
@@ -430,6 +586,7 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
         if a == 0 { plate(0, f); limb_at(-0.08, 0.15 * bk, 0.34); glow(0, f); ring(0.0, -0.3, 0.0, 0.15 * bk, 0.15 * bk); }
         if a == 1 { plate(1, f); limb_at(-0.05, 0.17 * bk, 0.42); gold(); ring(0.0, -0.45, 0.0, 0.17 * bk, 0.17 * bk); }
         if a == 2 { plate(2, f); limb_at(-0.02, 0.23 * bk, 0.5); gold(); ring(0.0, -0.4, 0.0, 0.23 * bk, 0.23 * bk); ring(0.0, -0.1, 0.0, 0.2 * bk, 0.2 * bk); }
+        if a >= 3 { ar_limb(a, f, bk, 1); }
         m_translate(0.0, -0.58, 0.0);
         // hand
         m(6);
@@ -452,11 +609,16 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
                 shield_model();
             } else if w == 1 {
                 gauntlet_hand(s);
+            } else if w == 6 {
+                shooter_hand(s);
+            } else if w == 3 {
+                m_rotx(-0.9);
+                claws_model();
             } else {
                 m_rotx(-0.9);
-                hammer_model();
+                if w == 2 { hammer_model(); } else if w == 4 { axe_model(); } else if w == 5 { staff_model(); } else { spear_model(); }
                 let ch = CHARGE[s];
-                if ch > 0.01 { rgb(0.7, 0.85, 1.0, 0.5); emis(0.4 * ch, 0.6 * ch, 1.0 * ch); m_push(); m_translate(0.0, -1.0, 0.0); ball(0.2 * ch); m_pop(); }
+                if ch > 0.01 { rgb(0.7, 0.85, 1.0, 0.5); emis(0.4 * ch, 0.6 * ch, 1.0 * ch); m_push(); m_translate(0.0, if w == 5 { -1.75 } else { -1.0 }, 0.0); ball(0.2 * ch); m_pop(); }
             }
             m_pop();
         }
@@ -496,6 +658,7 @@ fn leg(s: usize, side: f32, hip: f32, knee: f32) {
         if c == 7 || c == 14 { m(8); limb_at(-0.12, 0.185 * bk, 0.08); } // belt / strap detail
         if a == 1 { plate(1, f); limb_at(-0.05, 0.21 * bk, 0.5); }
         if a == 2 { plate(2, f); limb_at(-0.03, 0.26 * bk, 0.6); }
+        if a >= 3 { ar_leg(a, f, bk, 0); }
         if a == 0 { glow(0, f); m_push(); m_translate(0.0, -0.1, 0.17 * bk); m_scale(0.012, 0.5, 0.012); draw_mesh(M_BOX); m_pop(); }
         m_translate(0.0, -0.8, 0.0);
         if c == 1 { m(0); } else { m(3); }
@@ -513,6 +676,7 @@ fn leg(s: usize, side: f32, hip: f32, knee: f32) {
         if a == 0 { plate(0, f); limb_at(-0.12, 0.15 * bk, 0.46); glow(0, f); ring(0.0, -0.5, 0.0, 0.15 * bk, 0.15 * bk); }
         if a == 1 { plate(1, f); limb_at(-0.08, 0.18 * bk, 0.55); gold(); ring(0.0, -0.6, 0.0, 0.18 * bk, 0.18 * bk); }
         if a == 2 { plate(2, f); limb_at(-0.05, 0.24 * bk, 0.7); gold(); ring(0.0, -0.3, 0.0, 0.24 * bk, 0.24 * bk); }
+        if a >= 3 { ar_leg(a, f, bk, 1); }
         m_translate(0.0, -0.78, 0.0);
         m(7);
         if a == 2 { plate(2, f); }
@@ -743,6 +907,7 @@ pub fn draw_fighter(s: usize, x: f32, y: f32, z: f32, yaw: f32, near_side: f32) 
             plate(2, f); blk8(-0.22 * bk, 0.9, -0.42 * bk, 0.17, 0.3, 0.13); blk8(0.22 * bk, 0.9, -0.42 * bk, 0.17, 0.3, 0.13);
             rgb(0.5, 0.85, 1.0, 0.9); emis(0.3, 0.7, 1.0); ellip(-0.22 * bk, 0.62, -0.42 * bk, 0.09, 0.05, 0.09); ellip(0.22 * bk, 0.62, -0.42 * bk, 0.09, 0.05, 0.09);
         }
+        if a >= 3 { ar_torso(a, f, bk); }
         // neck + head
         if c == 2 || c == 8 || c == 15 || c == 13 { m(1); } else if c == 6 || c == 11 { m(2); } else { m(0); }
         cyl(0.0, 1.2, 0.0, 0.125 * bk, 0.16);

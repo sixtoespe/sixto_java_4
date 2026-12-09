@@ -191,7 +191,7 @@ fn update(dt: f32) {
                         ATK_FIRED[s] = true;
                         if ATK_HIT[s] && REACT_T[o] < 0.0 && !DEAD[o] { }
                         impact(s);
-                        if ATK_HIT[s] { let w = WPN_OF[s]; if w == 2 { BOLT_T = 0.0; BOLT_X = POSX[o]; BOLT_Z = 0.0; BOLT_SEED = rnd() * 100.0; ev(7, s, 0); } else if w == 0 { ev(10, s, 0); } }
+                        if ATK_HIT[s] { let w = WPN_OF[s]; if w == 2 || w == 4 { BOLT_T = 0.0; BOLT_X = POSX[o]; BOLT_Z = 0.0; BOLT_SEED = rnd() * 100.0; ev(7, s, 0); } else if w == 0 || w == 3 || w == 7 { ev(10, s, 0); } }
                     }
                     if t >= 1.6 { ATK_T[s] = -1.0; ev(5, s, 0); }
                 } else {
@@ -201,8 +201,8 @@ fn update(dt: f32) {
                     if !ATK_FIRED[s] && t >= 0.55 {
                         ATK_FIRED[s] = true;
                         let w = WPN_OF[s];
-                        start_proj(s, if w == 1 { 0.16 } else { 0.5 });
-                        if w != 1 { HIDE_W[s] = true; }
+                        start_proj(s, if is_beam(w) { 0.16 } else { 0.5 });
+                        if !is_beam(w) { HIDE_W[s] = true; }
                         ev(2, s, w as i32);
                         let (r, g, b) = tint(s);
                         emit(HAND[s][0], HAND[s][1], HAND[s][2], 10, 3.0, r, g, b, 0.0, 0.3, 0.14);
@@ -305,8 +305,8 @@ fn update(dt: f32) {
             let sidx = PJ_S; let o = opp(sidx);
             if PJ_RET < 0.0 {
                 if PJ_T >= PJ_DUR {
-                    if !PJ_IMPACT { PJ_IMPACT = true; impact(sidx); if ATK_HIT[sidx] && WPN_OF[sidx] == 2 { BOLT_T = 0.0; BOLT_X = POSX[o]; BOLT_Z = 0.0; BOLT_SEED = rnd() * 100.0; ev(7, sidx, 0); } if WPN_OF[sidx] == 0 { ev(10, sidx, 0); } }
-                    if WPN_OF[sidx] == 1 { PJ_ON = false; }
+                    if !PJ_IMPACT { PJ_IMPACT = true; impact(sidx); if ATK_HIT[sidx] && (WPN_OF[sidx] == 2 || WPN_OF[sidx] == 4) { BOLT_T = 0.0; BOLT_X = POSX[o]; BOLT_Z = 0.0; BOLT_SEED = rnd() * 100.0; ev(7, sidx, 0); } if WPN_OF[sidx] == 0 || WPN_OF[sidx] == 3 || WPN_OF[sidx] == 7 { ev(10, sidx, 0); } }
+                    if is_beam(WPN_OF[sidx]) { PJ_ON = false; }
                     else { PJ_RET = 0.0; }
                 }
             } else {
@@ -334,7 +334,7 @@ fn update(dt: f32) {
 fn lerp_pos(t: f32) -> (f32, f32, f32) {
     unsafe {
         let u = clampf(t, 0.0, 1.0);
-        let arc = if WPN_OF[PJ_S] == 1 { 0.0 } else { 0.7 * fsin(u * PI) };
+        let arc = if is_beam(WPN_OF[PJ_S]) { 0.0 } else { 0.7 * fsin(u * PI) };
         (lerp(PJ_X0, PJ_X1, u), lerp(PJ_Y0, PJ_Y1, u) + arc, lerp(PJ_Z0, PJ_Z1, u))
     }
 }
@@ -344,10 +344,11 @@ fn draw_effects() {
         // projectile
         if PJ_ON {
             let s = PJ_S; let w = WPN_OF[s];
-            let (r, g, b) = tint(s);
+            let (mut r, mut g, mut b) = tint(s);
+            if w == 5 { r = 1.0; g = 0.6; b = 0.12; } else if w == 6 { r = 0.95; g = 0.95; b = 1.0; }
             if PJ_RET < 0.0 {
                 let (x, y, z) = lerp_pos(PJ_T / PJ_DUR);
-                if w == 1 {
+                if is_beam(w) {
                     // laser: a long bolt + glow
                     let (x0, y0, z0) = lerp_pos((PJ_T / PJ_DUR) - 0.35);
                     if project(x, y, z) { let ax = PSX; let ay = PSY; let az = PIZ;
@@ -411,7 +412,11 @@ fn draw_effects() {
 fn draw_thrown(s: usize, x: f32, y: f32, z: f32, spin: f32) {
     unsafe {
         m_push(); m_translate(x, y, z);
-        if WPN_OF[s] == 0 { m_rotz(0.25); m_roty(spin); m_rotx(1.2); m_scale(0.8, 0.8, 0.8); shield_model(); }
+        let w = WPN_OF[s];
+        if w == 0 { m_rotz(0.25); m_roty(spin); m_rotx(1.2); m_scale(0.8, 0.8, 0.8); shield_model(); }
+        else if w == 4 { m_rotz(spin); m_translate(0.0, 0.9, 0.0); axe_model(); }
+        else if w == 3 { m_rotz(spin); m_translate(0.0, 0.3, 0.0); claws_model(); }
+        else if w == 7 { m_rotz(spin); m_translate(0.0, 1.0, 0.0); spear_model(); }
         else { m_rotz(spin); m_translate(0.0, 0.9, 0.0); hammer_model(); }
         m_pop();
     }

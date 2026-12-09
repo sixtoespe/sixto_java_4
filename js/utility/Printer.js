@@ -22,7 +22,7 @@ class Printer {
         this.log('Welcome, hero! Pick a hero, a weapon and armour. Watch your choice come alive in 3D.', 'm');
     } // welcome()
 
-    // one menu = a row of clickable cards (number 1 - 3 is the choice)
+    // one menu = a row of clickable cards (the card number is the choice)
     menu(box, items, artFn) {
         this.$(box).innerHTML = items.map((item, i) =>
             `<button class="card" data-n="${i + 1}">${artFn(item)}<b>${item.getType()}</b><small>${item.getTagline()}</small></button>`).join('');
