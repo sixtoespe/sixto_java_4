@@ -222,6 +222,114 @@ h2 {
 }
 /* #endregion */
 
+/* scenario colours (plain hex; the castle colours above are the default) */
+#sceneBg[data-scene="ruins"] { 
+  background: linear-gradient(to bottom, #100 0%, #311 55%, #721 100%); 
+}
+#sceneBg[data-scene="ruins"] .glowOrb { 
+  background: radial-gradient(ellipse at center, #f83 0%, transparent 70%); 
+}
+#sceneBg[data-scene="ruins"] .mistBand { 
+  background: linear-gradient(to top, #411, transparent); 
+}
+#sceneBg[data-scene="ruins"] .castleSilhouette { 
+  fill: #211;
+}
+#sceneBg[data-scene="ruins"] .castleSilhouette .window { 
+  fill: #f83; 
+}
+#sceneBg[data-scene="ruins"] .orb .flame { 
+  background: radial-gradient(ellipse at center, #fec 0%, #f83 55%, transparent 80%); 
+  box-shadow: 0 0 12px 4px #f83; 
+}
+#sceneBg[data-scene="ruins"] .orb.shard .flame { 
+  background: linear-gradient(#eec, #f83);
+}
+#sceneBg[data-scene="ruins"] .orb.lantern .flame { 
+  background: radial-gradient(ellipse at center, #fec, #f83);
+}
+#sceneBg[data-scene="ruins"] .ember { 
+  background: #f83; box-shadow: 0 0 6px 2px #f83; 
+}
+#sceneBg[data-scene="ruins"] .star { 
+  background: #eec; 
+}
+#sceneBg[data-scene="forest"] {
+  background: linear-gradient(to bottom, #010 0%, #021 55%, #143 100%); 
+}
+#sceneBg[data-scene="forest"] .glowOrb { 
+  background: radial-gradient(ellipse at center, #7fb 0%, transparent 70%);
+}
+#sceneBg[data-scene="forest"] .mistBand { 
+  background: linear-gradient(to top, #132, transparent);
+}
+#sceneBg[data-scene="forest"] .castleSilhouette { 
+  fill: #022; 
+}
+#sceneBg[data-scene="forest"] .castleSilhouette .window { fill: #7fb; 
+}
+#sceneBg[data-scene="forest"] .orb .flame { 
+  background: radial-gradient(ellipse at center, #fec 0%, #7fb 55%, transparent 80%); 
+  box-shadow: 0 0 12px 4px #7fb; 
+}
+#sceneBg[data-scene="forest"] .orb.shard .flame { 
+  background: linear-gradient(#eec, #7fb); 
+}
+#sceneBg[data-scene="forest"] .orb.lantern .flame { 
+  background: radial-gradient(ellipse at center, #fec, #7fb); 
+}
+#sceneBg[data-scene="forest"] .ember { 
+  background: #7fb; 
+  box-shadow: 0 0 6px 2px #7fb; 
+}
+#sceneBg[data-scene="forest"] .star { 
+  background: #eec; 
+}
+#sceneBg[data-scene="rocks"] { 
+  background: linear-gradient(to bottom, #014 0%, #214 55%, #518 100%); }
+#sceneBg[data-scene="rocks"] .glowOrb { 
+  background: radial-gradient(ellipse at center, #d8f 0%, transparent 70%); }
+#sceneBg[data-scene="rocks"] .mistBand { 
+  background: linear-gradient(to top, #316, transparent); }
+#sceneBg[data-scene="rocks"] .castleSilhouette { 
+  fill: #114; }
+#sceneBg[data-scene="rocks"] .castleSilhouette .window { 
+  fill: #d8f; }
+#sceneBg[data-scene="rocks"] .orb .flame { 
+  background: radial-gradient(ellipse at center, #fec 0%, #d8f 55%, transparent 80%); 
+  box-shadow: 0 0 12px 4px #d8f; }
+#sceneBg[data-scene="rocks"] .orb.shard .flame {
+   background: linear-gradient(#eec, #d8f); }
+#sceneBg[data-scene="rocks"] .orb.lantern .flame {
+   background: radial-gradient(ellipse at center, #fec, #d8f); }
+#sceneBg[data-scene="rocks"] .ember { 
+  background: #d8f; 
+  box-shadow: 0 0 6px 2px #d8f; }
+#sceneBg[data-scene="rocks"] .star {
+   background: #eec; }
+#sceneBg[data-scene="city"] { 
+  background: linear-gradient(to bottom, #112 0%, #425 55%, #c73 100%); }
+#sceneBg[data-scene="city"] .glowOrb { 
+  background: radial-gradient(ellipse at center, #fd6 0%, transparent 70%); }
+#sceneBg[data-scene="city"] .mistBand { 
+  background: linear-gradient(to top, #423, transparent); }
+#sceneBg[data-scene="city"] .castleSilhouette { 
+  fill: #213; }
+#sceneBg[data-scene="city"] .castleSilhouette .window { 
+  fill: #fd6; }
+#sceneBg[data-scene="city"] .orb .flame { 
+  background: radial-gradient(ellipse at center, #fec 0%, #fd6 55%, transparent 80%);
+   box-shadow: 0 0 12px 4px #fd6; }
+#sceneBg[data-scene="city"] .orb.shard .flame { 
+  background: linear-gradient(#eec, #fd6); }
+#sceneBg[data-scene="city"] .orb.lantern .flame {
+  background: radial-gradient(ellipse at center, #fec, #fd6); }
+#sceneBg[data-scene="city"] .ember { 
+  background: #fd6; 
+  box-shadow: 0 0 6px 2px #fd6; }
+#sceneBg[data-scene="city"] .star { 
+  background: #eec; }
+
 /* #region 3. Top bar */
 #topBar {
   position: relative; z-index: 3;
