@@ -1,5 +1,5 @@
-# sixto assignment 4
 # Marvel Warsim 3D
+# Java assignment 4
 
 A turn-based **hero vs villain** battle game with a real-time **3D arena**. The game rules are plain JavaScript classes; the 3D engine is written in **Rust** and compiled to **WebAssembly**. Music and sound effects are generated live in the browser in an 8-bit (NES-style) chiptune style.
 
