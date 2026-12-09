@@ -9,32 +9,21 @@
    ============================================================ */
 
 /* #region 1. Reset & variables */
-:root {
-  --ink: #101;
-  --panel: rgba(20, 11, 30, 0.82);
-  --gold: #ec6;
-  --gold-dark: #ca2;
-  --cream: #eec;
-  --red: #b12;
-  --blue: #38e;
-  --cyan: #6ef;
-  --green: #4d8;
-}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--cream);
-  background: var(--ink);
+  color: #eec;
+  background: #101;
   font-family: "EB Garamond", Georgia, serif;
   font-size: 17px;
   line-height: 1.45;
 }
 h2 {
   font-family: "Cinzel", Georgia, serif;
-  color: var(--gold);
+  color: #ec6;
   margin: 22px 0 8px;
   font-size: 1.25rem;
   letter-spacing: 0.04em;
