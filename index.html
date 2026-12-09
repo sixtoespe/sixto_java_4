@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=9">
   <title>Marvel Warsim 3D</title>
 </head>
 <body>
@@ -23,6 +23,7 @@
       <div id="sceneBar" role="group" aria-label="Choose a background scenario"></div>
       <button id="soundBtn" class="toolBtn" title="Turn all sound on / off" aria-pressed="true">🔊 <span>Sound on</span></button>
       <button id="musicBtn" class="toolBtn" title="Turn the music on / off" aria-pressed="true">🎵 <span>Music on</span></button>
+      <button id="menuBtn" class="toolBtn" title="Menu (Esc)" aria-haspopup="dialog">☰ <span>Menu</span></button>
     </div>
   </header>
 
@@ -65,60 +66,66 @@
   <div id="end" hidden></div>
   <div id="bye" hidden></div>
 
+  <!-- pause menu (built by GameMenu.js) -->
+  <div id="menu" role="dialog" aria-modal="true" hidden></div>
+
   <footer>
-    &copy; <span id="year"></span> <span class="gold">Marvel Warsim 3D</span> &mdash; a college project. 3D engine written in Rust, compiled to WebAssembly.
+    &copy; <span id="year"></span> <span class="gold">Marvel Warsim 3D</span> <span id="ver">v9</span> &mdash; a college project. 3D engine written in Rust, compiled to WebAssembly.
   </footer>
 
   <!-- same order as the Java packages: utility, warrior, weapon, armour, then the main game -->
-  <script src="js/utility/Random.js"></script>
-  <script src="js/utility/Art.js"></script>
-  <script src="js/utility/Validator.js"></script>
-  <script src="js/utility/Printer.js"></script>
+  <script src="js/utility/Random.js?v=9"></script>
+  <script src="js/utility/Art.js?v=9"></script>
+  <script src="js/utility/Validator.js?v=9"></script>
+  <script src="js/utility/Printer.js?v=9"></script>
 
-  <script src="js/warrior/Warrior.js"></script>
-  <script src="js/warrior/CaptainAmerica.js"></script>
-  <script src="js/warrior/Hulk.js"></script>
-  <script src="js/warrior/SpiderMan.js"></script>
-  <script src="js/warrior/RedSkull.js"></script>
-  <script src="js/warrior/Thanos.js"></script>
-  <script src="js/warrior/Loki.js"></script>
-  <script src="js/warrior/IronMan.js"></script>
-  <script src="js/warrior/Thor.js"></script>
-  <script src="js/warrior/BlackPanther.js"></script>
-  <script src="js/warrior/DoctorStrange.js"></script>
-  <script src="js/warrior/CaptainMarvel.js"></script>
-  <script src="js/warrior/Ultron.js"></script>
-  <script src="js/warrior/Hela.js"></script>
-  <script src="js/warrior/GreenGoblin.js"></script>
-  <script src="js/warrior/Killmonger.js"></script>
-  <script src="js/warrior/Venom.js"></script>
+  <script src="js/warrior/Warrior.js?v=9"></script>
+  <script src="js/warrior/CaptainAmerica.js?v=9"></script>
+  <script src="js/warrior/Hulk.js?v=9"></script>
+  <script src="js/warrior/SpiderMan.js?v=9"></script>
+  <script src="js/warrior/RedSkull.js?v=9"></script>
+  <script src="js/warrior/Thanos.js?v=9"></script>
+  <script src="js/warrior/Loki.js?v=9"></script>
+  <script src="js/warrior/IronMan.js?v=9"></script>
+  <script src="js/warrior/Thor.js?v=9"></script>
+  <script src="js/warrior/BlackPanther.js?v=9"></script>
+  <script src="js/warrior/DoctorStrange.js?v=9"></script>
+  <script src="js/warrior/CaptainMarvel.js?v=9"></script>
+  <script src="js/warrior/Ultron.js?v=9"></script>
+  <script src="js/warrior/Hela.js?v=9"></script>
+  <script src="js/warrior/GreenGoblin.js?v=9"></script>
+  <script src="js/warrior/Killmonger.js?v=9"></script>
+  <script src="js/warrior/Venom.js?v=9"></script>
 
-  <script src="js/weapon/Weapon.js"></script>
-  <script src="js/weapon/VibraniumShield.js"></script>
-  <script src="js/weapon/RepulsorGauntlet.js"></script>
-  <script src="js/weapon/Mjolnir.js"></script>
-  <script src="js/weapon/VibraniumClaws.js"></script>
-  <script src="js/weapon/Stormbreaker.js"></script>
-  <script src="js/weapon/MysticStaff.js"></script>
-  <script src="js/weapon/WebShooters.js"></script>
-  <script src="js/weapon/VibraniumSpear.js"></script>
+  <script src="js/weapon/Weapon.js?v=9"></script>
+  <script src="js/weapon/VibraniumShield.js?v=9"></script>
+  <script src="js/weapon/RepulsorGauntlet.js?v=9"></script>
+  <script src="js/weapon/Mjolnir.js?v=9"></script>
+  <script src="js/weapon/VibraniumClaws.js?v=9"></script>
+  <script src="js/weapon/Stormbreaker.js?v=9"></script>
+  <script src="js/weapon/MysticStaff.js?v=9"></script>
+  <script src="js/weapon/WebShooters.js?v=9"></script>
+  <script src="js/weapon/VibraniumSpear.js?v=9"></script>
+  <script src="js/weapon/IronManSuit.js?v=9"></script>
 
-  <script src="js/armour/Armour.js"></script>
-  <script src="js/armour/NanoSuit.js"></script>
-  <script src="js/armour/VibraniumWeave.js"></script>
-  <script src="js/armour/Hulkbuster.js"></script>
-  <script src="js/armour/AsgardianPlate.js"></script>
-  <script src="js/armour/KineticHabit.js"></script>
-  <script src="js/armour/TacticalKevlar.js"></script>
-  <script src="js/armour/SorcererMantle.js"></script>
-  <script src="js/armour/AdamantiumPlating.js"></script>
+  <script src="js/armour/Armour.js?v=9"></script>
+  <script src="js/armour/NanoSuit.js?v=9"></script>
+  <script src="js/armour/VibraniumWeave.js?v=9"></script>
+  <script src="js/armour/Hulkbuster.js?v=9"></script>
+  <script src="js/armour/AsgardianPlate.js?v=9"></script>
+  <script src="js/armour/KineticHabit.js?v=9"></script>
+  <script src="js/armour/TacticalKevlar.js?v=9"></script>
+  <script src="js/armour/SorcererMantle.js?v=9"></script>
+  <script src="js/armour/AdamantiumPlating.js?v=9"></script>
 
   <!-- 3D engine, sound and scenery -->
-  <script src="js/engine/wasmData.js"></script>
-  <script src="js/engine/Engine3D.js"></script>
-  <script src="js/audio/AudioManager.js"></script>
-  <script src="js/scene/SceneBackground.js"></script>
+  <script src="js/engine/wasmData.js?v=9"></script>
+  <script src="js/engine/Engine3D.js?v=9"></script>
+  <script src="js/audio/AudioManager.js?v=9"></script>
+  <script src="js/scene/SceneBackground.js?v=9"></script>
 
-  <script src="js/Battle.js"></script>
+  <script src="js/menu/Settings.js?v=9"></script>
+  <script src="js/menu/GameMenu.js?v=9"></script>
+  <script src="js/Battle.js?v=9"></script>
 </body>
 </html>

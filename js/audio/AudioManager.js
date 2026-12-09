@@ -101,8 +101,13 @@ class AudioManager {
     this.master = null;
     this.musicGain = null;
     this.sfxGain = null;
-    this.soundOn = true;
+    this.soundOn = true;      // master mute
     this.musicOn = true;
+    this.sfxOn = true;
+    this.masterVol = 80;      // sliders, 0 - 100
+    this.musicVol = 100;
+    this.sfxVol = 100;
+    this.holds = new Set();   // reasons the audio is paused (menu, hidden tab)
     this.themeId = -1;
     this.timer = null;
     this.step = 0;
@@ -121,16 +126,14 @@ class AudioManager {
       this.master = this.ctx.createGain();
       this.musicGain = this.ctx.createGain();
       this.sfxGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.9;
-      this.sfxGain.gain.value = 1.7;
-      this.master.gain.value = this.soundOn ? 0.8 : 0;
       this.musicGain.connect(this.master);
       this.sfxGain.connect(this.master);
       this.master.connect(this.ctx.destination);
+      this.applyGains(true);
       this.buildWaves();
       this.buildNoise();
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx.state === 'suspended' && !this.holds.size) this.ctx.resume();
     if (this.themeId >= 0 && !this.timer) this.startSequencer();
   } // unlock()
 
@@ -158,22 +161,49 @@ class AudioManager {
   } // buildNoise()
   // #endregion
 
-  // #region Buttons: sound on/off, music on/off
+  // #region Volume and on/off (the Menu > Settings screen and the top buttons)
+  /** Sets the three gains from the slider values and the on/off switches. */
+  applyGains(now) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime, k = now ? 0.001 : 0.03;
+    this.master.gain.setTargetAtTime(this.soundOn ? this.masterVol / 100 : 0, t, k);
+    this.musicGain.gain.setTargetAtTime(this.musicOn ? 0.9 * this.musicVol / 100 : 0, t, k);
+    this.sfxGain.gain.setTargetAtTime(this.sfxOn ? 1.7 * this.sfxVol / 100 : 0, t, k);
+  } // applyGains()
+
+  /** p = the saved settings object (master, music, sfx, soundOn, musicOn, sfxOn). */
+  applyPrefs(p) {
+    this.masterVol = p.master; this.musicVol = p.music; this.sfxVol = p.sfx;
+    this.soundOn = p.soundOn; this.musicOn = p.musicOn; this.sfxOn = p.sfxOn;
+    this.applyGains();
+  } // applyPrefs()
+
   setSound(on) {
     this.soundOn = on;
-    if (this.master) this.master.gain.setTargetAtTime(on ? 0.8 : 0, this.ctx.currentTime, 0.02);
+    this.applyGains();
     if (on) this.unlock();
     if (this.onChange) this.onChange(this.soundOn, this.musicOn);
   } // setSound()
 
   setMusic(on) {
     this.musicOn = on;
-    if (this.musicGain) this.musicGain.gain.setTargetAtTime(on ? 0.9 : 0, this.ctx.currentTime, 0.05);
+    this.applyGains();
     if (this.onChange) this.onChange(this.soundOn, this.musicOn);
   } // setMusic()
 
   toggleSound() { this.unlock(); this.setSound(!this.soundOn); }
   toggleMusic() { this.unlock(); this.setMusic(!this.musicOn); }
+
+  /** Freezes everything (music and sounds) for a reason; resume() with the same reason unfreezes. */
+  pause(reason) {
+    this.holds.add(reason);
+    if (this.ctx && this.ctx.state === 'running') this.ctx.suspend();
+  } // pause()
+
+  resume(reason) {
+    this.holds.delete(reason);
+    if (this.ctx && !this.holds.size && this.ctx.state === 'suspended') this.ctx.resume();
+  } // resume()
   // #endregion
 
   // #region Low level voices

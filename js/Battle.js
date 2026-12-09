@@ -11,6 +11,8 @@ class Battle {
     static gameOver = false;
     static isHeroTurn = true;
     static busy = false;
+    static epoch = 0;          // goes up when a battle starts over, so old unfinished rounds stop
+    static quitting = false;
     static winner = '';
     static round = 0;
     static minChoice = 1;
@@ -26,7 +28,7 @@ class Battle {
     // the 3D engine's character number for every menu choice (0-based position in HEROES / VILLAINS)
     static HERO_IDS = [0, 1, 2, 6, 7, 8, 9, 10];
     static VILLAIN_IDS = [3, 4, 5, 11, 12, 13, 14, 15];
-    static WEAPONS = [VibraniumShield, RepulsorGauntlet, Mjolnir, VibraniumClaws, Stormbreaker, MysticStaff, WebShooters, VibraniumSpear];
+    static WEAPONS = [VibraniumShield, RepulsorGauntlet, Mjolnir, VibraniumClaws, Stormbreaker, MysticStaff, WebShooters, VibraniumSpear, IronManSuit];
     static ARMOURS = [NanoSuit, VibraniumWeave, Hulkbuster, AsgardianPlate, KineticHabit, TacticalKevlar, SorcererMantle, AdamantiumPlating];
 
     // 3D engine, sound and scenery
@@ -34,17 +36,31 @@ class Battle {
 
     static async main() {
         this.audio = new AudioManager();
-        this.audio.onChange = (s, m) => ink.soundButtons(s, m);
+        this.settings = new Settings();
+        this.audio.onChange = (s, m) => { // the top buttons or the M key: keep the saved settings in step
+            this.settings.set('soundOn', s); this.settings.set('musicOn', m);
+            ink.soundButtons(s, m);
+            this.menu.sync();
+        };
         this.scene = new SceneBackground(document.querySelector('#sceneBg'));
         this.engine = new Engine3D(document.querySelector('#view'));
         this.engine.onEvent = (code, slot, val) => this.engineSound(code, slot, val);
+
+        this.menu = new GameMenu(this.settings, {
+            change: key => this.applySettings(),
+            preview: () => { this.audio.unlock(); this.audio.blip(); },
+            resume: () => this.closeMenu(),
+            restart: () => this.restartBattle(),
+            mainMenu: () => this.toMainMenu(),
+            quit: () => this.quitFromMenu()
+        });
+        this.applySettings();
 
         ink.welcome();
         // menus (the "choose" screens)
         ink.warriorMenu(this.HEROES.map(C => new C()));
         ink.weaponMenu(this.WEAPONS.map(C => new C()));
         ink.armourMenu(this.ARMOURS.map(C => new C()));
-        ink.soundButtons(true, true);
         document.querySelector('#year').textContent = new Date().getFullYear();
 
         // scenery + scenario chips
@@ -61,6 +77,11 @@ class Battle {
         // sound buttons (the first click anywhere also unlocks the audio)
         document.querySelector('#soundBtn').onclick = () => this.audio.toggleSound();
         document.querySelector('#musicBtn').onclick = () => this.audio.toggleMusic();
+        document.querySelector('#menuBtn').onclick = () => this.openMenu();
+        document.addEventListener('keydown', e => this.hotkeys(e));
+        document.addEventListener('visibilitychange', () => { // pause the sound when the tab is hidden
+            if (document.hidden) this.audio.pause('hidden'); else this.audio.resume('hidden');
+        });
         document.addEventListener('pointerdown', () => {
             this.audio.unlock();
             if (!this.gameOver && ink.$('#pick').hidden === false) this.audio.playTheme(this.previewHero());
@@ -135,8 +156,8 @@ class Battle {
         const weaponOf = s => (s === 0 ? this.hWeapon : this.vWeapon);
         switch (code) {
             case EV.SWING: if (this.busy) { a.swing(!!weaponOf(slot) && ['Mjolnir', 'Stormbreaker'].includes(weaponOf(slot).getType())); } break;
-            case EV.FIRE: // val = weapon: 1 gauntlet, 5 staff, 6 web shooters -> laser, otherwise a throw
-                if ([1, 5, 6].includes(val)) { a.laser(); } else { a.throwSound(); }
+            case EV.FIRE: // val = weapon: 1 gauntlet, 5 staff, 6 web shooters, 8 Iron Man Suit (four bolts) -> laser, otherwise a throw
+                if ([1, 5, 6, 8].includes(val)) { a.laser(); if (val === 8) { [70, 140, 210].forEach(ms => setTimeout(() => a.laser(), ms)); } } else { a.throwSound(); }
                 break;
             case EV.HIT: a.hit(val); if (slot === 0) a.heroHurt(); else a.villainHurt(); break;
             case EV.MISS: a.miss(); break;
@@ -197,15 +218,20 @@ class Battle {
         if (attackChoice === 0 || this.busy || this.gameOver) return;
         this.busy = true;
         ink.setButtons(true);
+        const epoch = this.epoch; // if the battle is restarted meanwhile, this round just stops
 
         await this.takeTurn(attackChoice); // hero turn
+        if (epoch !== this.epoch) return;
         if (!this.gameOver) {
             await sleep(400);
+            if (epoch !== this.epoch) return;
             await this.takeTurn(randNum.nextInt(3) + 1); // villain turn: random attack
+            if (epoch !== this.epoch) return;
         }
 
         if (this.gameOver) {
             await sleep(900);
+            if (epoch !== this.epoch) return;
             this.busy = false;
             this.audio.stopMusic();
             if (this.winner === 'Hero') this.audio.victory(); else this.audio.defeat();
@@ -227,6 +253,7 @@ class Battle {
         const dArmour = isH ? this.vArmour : this.hArmour;
         const aSlot = isH ? 0 : 1, dSlot = isH ? 1 : 0;
         const dMaxArmour = isH ? this.villainMaxArmour : this.heroMaxArmour;
+        const epoch = this.epoch;
 
         if (isH) {
             this.round++;
@@ -247,6 +274,7 @@ class Battle {
         this.engine.attack(aSlot, attackChoice === 2 ? 1 : 0, hit, hit ? damage : 0);
         if (attackChoice === 3) this.engine.shake(0.35);
         await impact; // <- the moment the weapon reaches the target
+        if (epoch !== this.epoch) return;
 
         if (hit) {
             ink.hitResult(dArmour.getType(), rawDamage, damage);
@@ -275,12 +303,14 @@ class Battle {
         ink.turnStats(this.hero, this.hArmour, this.heroMaxHealth, this.heroMaxArmour,
             this.villain, this.vArmour, this.villainMaxHealth, this.villainMaxArmour);
         await done; // <- the attacker walks / recovers back to his place
+        if (epoch !== this.epoch) return;
         if (this.gameOver) this.engine.setVictory(aSlot);
         this.isHeroTurn = !this.isHeroTurn;
     } // takeTurn()
 
     // quit: stop the music, pause the 3D engine and say goodbye
     static quit() {
+        this.quitting = true;
         this.audio.stopMusic();
         this.engine.paused = true;
         ink.goodbye(this.winner, this.hero, this.villain);
@@ -306,10 +336,69 @@ class Battle {
         this.audio.blip();
     } // playAgain()
 
+    //===============>>
+    //== pause menu, settings and hotkeys
+    static inBattle() { return !ink.$('#hud').hidden && !this.gameOver; }
+    static started() { return !ink.$('#hud').hidden; }
+
+    static openMenu() {
+        if (this.menu.isOpen || this.quitting) return;
+        this.engine.paused = true;
+        this.audio.pause('menu');
+        this.menu.open({inBattle: this.inBattle(), started: this.started()});
+    } // openMenu()
+
+    static closeMenu() {
+        this.menu.close();
+        if (!this.quitting) this.engine.paused = false;
+        this.audio.resume('menu');
+    } // closeMenu()
+
+    /** Copies every saved setting to the game (sound, shake, quality, motion). */
+    static applySettings() {
+        const p = this.settings.data;
+        this.audio.applyPrefs(p);
+        ink.soundButtons(p.soundOn, p.musicOn);
+        this.engine.shakeOn = p.shake;
+        this.engine.setQualityMode(p.quality);
+        document.body.classList.toggle('noShake', !p.shake);
+        document.body.classList.toggle('reduceMotion', p.reduceMotion);
+    } // applySettings()
+
+    static restartBattle() {
+        this.closeMenu();
+        this.engine.clearWaiters();
+        this.startBattle(); // same hero, weapon and armour; a new random villain
+    } // restartBattle()
+
+    static toMainMenu() {
+        this.closeMenu();
+        this.engine.clearWaiters();
+        this.epoch++;
+        this.busy = false;
+        this.gameOver = true;
+        this.playAgain();
+    } // toMainMenu()
+
+    static quitFromMenu() {
+        this.menu.close();
+        this.audio.resume('menu');
+        this.quit();
+    } // quitFromMenu()
+
+    /** Keys when the menu is closed: Esc = menu, M = mute, 1 2 3 = attacks. */
+    static hotkeys(e) {
+        if (this.menu.isOpen || this.quitting || e.ctrlKey || e.altKey || e.metaKey) return;
+        if (e.key === 'Escape') { e.preventDefault(); this.openMenu(); }
+        else if (e.key === 'm' || e.key === 'M') this.audio.toggleSound();
+        else if ((e.key === '1' || e.key === '2' || e.key === '3') && !ink.$('#ctrl').hidden && !this.busy) this.playRound(e.key);
+    } // hotkeys()
+
     // helper methods
 
     // puts every game variable back to its starting value for a new battle
     static resetGame() {
+        this.epoch = (this.epoch || 0) + 1;   // old unfinished rounds notice this and stop
         this.gameOver = false;
         this.isHeroTurn = true;
         this.busy = false;

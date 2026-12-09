@@ -339,21 +339,40 @@ fn lerp_pos(t: f32) -> (f32, f32, f32) {
     }
 }
 
+// one bolt of a multi-laser volley: starts at a gun (offset from the hand) and fans out around the target
+fn beam_pt(u: f32, k: i32) -> (f32, f32, f32) {
+    let uc = clampf(u, 0.0, 1.0);
+    let (x, y, z) = lerp_pos(u);
+    let oy = if k == 1 || k == 2 { 0.85 } else if k == 3 { 0.45 } else { 0.0 };
+    let oz = if k == 1 { 0.5 } else if k == 2 { -0.5 } else { 0.0 };
+    let tz = (k as f32 - 1.5) * 0.3;
+    (x, y + oy * (1.0 - uc), z + oz * (1.0 - uc) + tz * uc)
+}
+
 fn draw_effects() {
     unsafe {
         // projectile
         if PJ_ON {
             let s = PJ_S; let w = WPN_OF[s];
             let (mut r, mut g, mut b) = tint(s);
-            if w == 5 { r = 1.0; g = 0.6; b = 0.12; } else if w == 6 { r = 0.95; g = 0.95; b = 1.0; }
+            if w == 8 { r = 0.6; g = 0.9; b = 1.0; } else if w == 5 { r = 1.0; g = 0.6; b = 0.12; } else if w == 6 { r = 0.95; g = 0.95; b = 1.0; }
             if PJ_RET < 0.0 {
                 let (x, y, z) = lerp_pos(PJ_T / PJ_DUR);
                 if is_beam(w) {
-                    // laser: a long bolt + glow
-                    let (x0, y0, z0) = lerp_pos((PJ_T / PJ_DUR) - 0.35);
-                    if project(x, y, z) { let ax = PSX; let ay = PSY; let az = PIZ;
-                        if project(x0, y0, z0) { capsule_add(PSX, PSY, ax, ay, 4.0 + az * 0.0, 22.0, r, g, b, 1.2); }
-                        splat_add(ax, ay, 40.0, r, g, b, 1.3);
+                    // laser: a long bolt + glow (the Iron Man Suit fires four bolts)
+                    let nb = if w == 8 { 4 } else { 1 };
+                    let mut k = 0;
+                    while k < nb {
+                        let u = PJ_T / PJ_DUR - 0.06 * (k as f32);
+                        if u > 0.0 {
+                            let (bx, by, bz) = beam_pt(u, k);
+                            let (x0, y0, z0) = beam_pt(u - 0.35, k);
+                            if project(bx, by, bz) { let ax = PSX; let ay = PSY; let az = PIZ;
+                                if project(x0, y0, z0) { capsule_add(PSX, PSY, ax, ay, 4.0 + az * 0.0, 22.0, r, g, b, 1.2); }
+                                splat_add(ax, ay, 40.0, r, g, b, 1.3);
+                            }
+                        }
+                        k += 1;
                     }
                 } else {
                     draw_thrown(s, x, y, z, PJ_T * 22.0);

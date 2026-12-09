@@ -29,6 +29,8 @@ class Engine3D {
     this.quality = 2;
     this.running = false;
     this.paused = false;
+    this.shakeOn = true;      // Menu > Settings > Screen shake
+    this.qualityMode = 'auto'; // auto | high | low
   } // constructor()
 
   /** Decodes the embedded wasm and starts it. */
@@ -45,6 +47,7 @@ class Engine3D {
     this.canvas.height = this.H;
     this.img = this.ctx.createImageData(this.W, this.H);
     this.x.set_seed((Math.random() * 1e9) | 0);
+    this.setQualityMode(this.qualityMode);
   } // load()
 
   start() {
@@ -84,7 +87,7 @@ class Engine3D {
 
   /** Slow computer? Drop from 2x anti-aliasing to 1x (once). */
   autoQuality(ms) {
-    if (this.quality < 2) return;
+    if (this.qualityMode !== 'auto' || this.quality < 2) return;
     this.frames++;
     this.accum += ms;
     if (this.frames === 45) {
@@ -93,6 +96,14 @@ class Engine3D {
       this.accum = 0;
     }
   } // autoQuality()
+
+  /** auto = 2x anti-aliasing, drops to 1x on a slow computer; high = always 2x; low = always 1x. */
+  setQualityMode(mode) {
+    this.qualityMode = mode;
+    this.frames = 0;
+    this.accum = 0;
+    if (this.x) this.setQuality(mode === 'low' ? 1 : 2);
+  } // setQualityMode()
 
   setQuality(q) {
     this.quality = q;
@@ -119,6 +130,8 @@ class Engine3D {
   next(codes, slot = -1) {
     return new Promise(resolve => this.waiters.push({ codes, slot, resolve }));
   } // next()
+  /** Forget every unfinished await (used when a battle is restarted or abandoned). */
+  clearWaiters() { this.waiters = []; } // clearWaiters()
   // #endregion
 
   // #region Commands
@@ -130,7 +143,7 @@ class Engine3D {
   setDead(slot) { this.x.set_dead(slot); }
   setVictory(slot) { this.x.set_victory(slot); }
   setArmour(slot, f) { this.x.set_armour_health(slot, f); }
-  shake(a) { this.x.shake(a); }
+  shake(a) { if (this.shakeOn) this.x.shake(a); }
 
   /** where the fighter's head is, as 0..1 of the canvas (for floating numbers) */
   head(slot) {

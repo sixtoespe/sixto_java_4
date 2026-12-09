@@ -204,7 +204,7 @@ fn ar_leg(a: usize, f: f32, bk: f32, part: i32) {
         if a == 5 { ring(0.0, 0.0, 0.0, (r + 0.01) * bk, (r + 0.01) * bk); } else { ring(0.0, -0.5, 0.0, (r - 0.015) * bk, (r - 0.015) * bk); }
     }
 }
-pub fn is_beam(w: usize) -> bool { w == 1 || w == 5 || w == 6 }
+pub fn is_beam(w: usize) -> bool { w == 1 || w == 5 || w == 6 || w == 8 }
 
 // ---------- weapons ----------
 pub fn shield_model() {
@@ -561,6 +561,13 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
         if a == 1 { plate(1, f); ellip(side * 0.06, 0.07, 0.0, 0.25 * bk, 0.17, 0.24 * bk); gold(); ring(side * 0.06, 0.0, 0.0, 0.25 * bk, 0.24 * bk); }
         if a == 2 { plate(2, f); ellip(side * 0.1, 0.1, 0.0, 0.34 * bk, 0.24, 0.32 * bk); gold(); ring(side * 0.1, 0.0, 0.0, 0.34 * bk, 0.32 * bk); }
         if a >= 3 { ar_shoulder(a, f, side, bk); }
+        if WPN_OF[s] == 8 {
+            // Iron Man Suit: twin shoulder laser pods
+            mat(0.55, 0.06, 0.06, 0.9, 5, 0.5); blk8(side * 0.06, 0.25, 0.0, 0.13, 0.1, 0.24);
+            gold(); blk(side * 0.03, 0.31, 0.2, 0.025, 0.025, 0.2); blk(side * 0.09, 0.31, 0.2, 0.025, 0.025, 0.2);
+            mat(0.9, 0.95, 1.0, 1.0, 5, 0.5); emis(0.5, 0.9, 1.0);
+            m_push(); m_translate(side * 0.03, 0.31, 0.42); ball(0.03); m_pop(); m_push(); m_translate(side * 0.09, 0.31, 0.42); ball(0.03); m_pop();
+        }
         m_rotz(side * roll);
         m_rotx(-pitch);
         // upper arm with a biceps bulge
@@ -607,7 +614,7 @@ fn arm(s: usize, side: f32, pitch: f32, roll: f32, elbow: f32, near: bool) {
                 m_rotz(-side * 1.5707963);
                 m_scale(0.62, 0.62, 0.62);
                 shield_model();
-            } else if w == 1 {
+            } else if w == 1 || w == 8 {
                 gauntlet_hand(s);
             } else if w == 6 {
                 shooter_hand(s);
@@ -908,6 +915,12 @@ pub fn draw_fighter(s: usize, x: f32, y: f32, z: f32, yaw: f32, near_side: f32) 
             rgb(0.5, 0.85, 1.0, 0.9); emis(0.3, 0.7, 1.0); ellip(-0.22 * bk, 0.62, -0.42 * bk, 0.09, 0.05, 0.09); ellip(0.22 * bk, 0.62, -0.42 * bk, 0.09, 0.05, 0.09);
         }
         if a >= 3 { ar_torso(a, f, bk); }
+        if WPN_OF[s] == 8 {
+            // Iron Man Suit: arc-reactor repulsor on the chest
+            mat(0.9, 0.95, 1.0, 1.0, 5, 0.5); emis(0.4 + CHARGE[s], 0.8 + CHARGE[s] * 0.3, 1.0);
+            m_push(); m_translate(0.0, 0.92, 0.3 * bk); ball(0.09 + 0.06 * CHARGE[s]); m_pop();
+            gold(); ring(0.0, 0.92, 0.3 * bk, 0.13, 0.13);
+        }
         // neck + head
         if c == 2 || c == 8 || c == 15 || c == 13 { m(1); } else if c == 6 || c == 11 { m(2); } else { m(0); }
         cyl(0.0, 1.2, 0.0, 0.125 * bk, 0.16);

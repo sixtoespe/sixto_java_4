@@ -1,5 +1,6 @@
 // ASCII art in the Java game -> SVG art here (hero, villain, weapons, armour)
 const WSVG = {
+  suit:'<path d="M-16-26Q0-36 16-26L20 10 12 34H-12L-20 10Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/><path d="M-12 16H12L8 34H-8Z" fill="#fbbf24"/><circle cy="-6" r="7" fill="#e0f7ff" stroke="#fbbf24" stroke-width="2"/><rect x="-26" y="-30" width="12" height="9" rx="2" fill="#7f1d1d"/><rect x="14" y="-30" width="12" height="9" rx="2" fill="#7f1d1d"/><path d="M-20-26L-34-34M-16-26L-30-26M20-26L34-34M16-26L30-26" stroke="#7dd3fc" stroke-width="2"/>',
   claws:'<rect x="-14" y="6" width="28" height="14" rx="5" fill="#374151" stroke="#111827" stroke-width="2"/><path d="M-10 6L-13-30-5 6ZM-3 6L0-36 3 6ZM5 6L13-30 10 6Z" fill="#cbd5e1" stroke="#64748b"/>',
   storm:'<rect x="-3" y="-30" width="6" height="68" rx="2" fill="#5b3a1e"/><path d="M3-30Q30-34 28-10Q18-4 3-8ZM-3-26Q-18-28-17-12Q-10-8-3-12Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><circle cx="16" cy="-18" r="3.5" fill="#60a5fa"/>',
   staff:'<rect x="-2.5" y="-14" width="5" height="62" rx="2" fill="#d4a017"/><circle cy="-24" r="14" fill="none" stroke="#d4a017" stroke-width="4"/><circle cy="-24" r="6" fill="#fb923c" stroke="#fff"/>',

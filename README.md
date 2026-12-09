@@ -1,3 +1,4 @@
+# sixto assignment 4
 # Marvel Warsim 3D
 
 A turn-based **hero vs villain** battle game with a real-time **3D arena**. The game rules are plain JavaScript classes; the 3D engine is written in **Rust** and compiled to **WebAssembly**. Music and sound effects are generated live in the browser in an 8-bit (NES-style) chiptune style.
@@ -6,11 +7,18 @@ A turn-based **hero vs villain** battle game with a real-time **3D arena**. The 
 
 ## Features
 
-- **3D fighters** in a software-rendered arena (Rust → WebAssembly): sixteen characters, eight weapons and eight armours, all drawn from 3D shapes with per-pixel lighting and anti-aliasing.
+- **3D fighters** in a software-rendered arena (Rust → WebAssembly): sixteen characters, nine weapons and eight armours, all drawn from 3D shapes with per-pixel lighting and anti-aliasing.
 - **Animated combat**: fighters walk, swing, dodge, get knocked back, fall when defeated and celebrate when they win.
-- **Weapon effects**: close-range hits, energy beams (Repulsor Gauntlet, Mystic Staff, Web Shooters), thrown weapons (Shield, Mjolnir, Stormbreaker, Claws, Spear), lightning strikes and shockwaves. Each of the 8 armours is visible on the head, chest, arms and legs, and visibly wears down as it takes damage.
+- **Weapon effects**: close-range hits, energy beams (Repulsor Gauntlet, Mystic Staff, Web Shooters, and a four-bolt laser volley from the Iron Man Suit), thrown weapons (Shield, Mjolnir, Stormbreaker, Claws, Spear), lightning strikes and shockwaves. Each of the 8 armours is visible on the head, chest, arms and legs, and visibly wears down as it takes damage.
 - **Chiptune audio** (Web Audio API): an original theme for each of the sixteen characters, plus hit, miss, victory, defeat, laser, clang, thunder and armour-break sounds. The hero and the villain have different "hurt" sounds.
-- **Sound and Music buttons** to switch everything on or off.
+- **Pause menu** (the ☰ Menu button or the `Esc` key), like a professional game:
+  - *Resume*, *Restart battle*, *Main menu*, *Settings*, *How to play* and *Quit game*; restart, main menu and quit ask for confirmation.
+  - *Settings*: master / music / effects volume sliders, switches for sound, music and effects, graphics quality (Auto / High / Low), screen shake, reduce motion and fullscreen.
+  - Settings are saved in the browser and come back next time; *Reset to defaults* is there too.
+  - The game and the sound pause while the menu is open (and the sound also pauses when the browser tab is hidden).
+  - Keyboard friendly: `Tab` stays inside the menu, arrow keys move, `Esc` goes back one step.
+- **Hotkeys**: `Esc` menu, `M` mute, `1` `2` `3` attacks.
+- **Sound and Music buttons** in the top bar for quick switching.
 - **5 background scenarios** (Enchanted Castle, Ember Citadel, Mystic Forest, Cosmic Rift, Golden City) in the style of the site header: stars, mist, skyline silhouette, floating lights and embers. The skyline is generated again every time, and *Play again* picks a new one.
 - **Battle journal** on the right with every move, hit, miss and armour change.
 - **Play again** and **Quit** after every battle.
@@ -34,7 +42,7 @@ The compiled engine is embedded in `js/engine/wasmData.js`, so it also works fro
 | Attack | What happens |
 |---|---|
 | Quick Strike | close-range hit |
-| Power Shot | energy beam (Repulsor Gauntlet, Mystic Staff, Web Shooters) or a throw (all other weapons) |
+| Power Shot | energy beam (Repulsor Gauntlet, Mystic Staff, Web Shooters, and a four-bolt laser volley from the Iron Man Suit) or a throw (all other weapons) |
 | Ultimate Move | heavy close-range hit |
 
 4. Reduce the enemy's health to 0 to win. Armour absorbs part of every hit but wears down.
@@ -64,6 +72,7 @@ The compiled engine is embedded in `js/engine/wasmData.js`, so it also works fro
 | Mystic Staff | magic bolt | | Tactical Kevlar | very light |
 | Web Shooters | light, very accurate | | Sorcerer's Mantle | light, magical |
 | Vibranium Spear | long reach | | Adamantium Plating | maximum |
+| Iron Man Suit | multi-laser volley (shoulder pods + chest repulsor) | | | |
 
 Any hero or villain can use any weapon and armour. The villain's choices are random.
 
@@ -84,12 +93,13 @@ js/
   Battle.js                main game loop and setup (like Battle.java)
   utility/                 Printer (all display), Validator (input check), Random, Art (menu SVG art)
   warrior/                 Warrior + the sixteen characters
-  weapon/                  Weapon + the 8 weapons
+  weapon/                  Weapon + the 9 weapons
   armour/                  Armour + the 8 armours
   engine/Engine3D.js       loads the WebAssembly engine and draws it on the canvas
   engine/wasmData.js       the compiled engine as base64 (so file:// works)
   audio/AudioManager.js    chiptune music and sound effects
   scene/SceneBackground.js backdrop generator for the five scenarios
+  menu/                    Settings (saved options) and GameMenu (the Esc menu)
 rust/                      source of the 3D engine
 wasm/engine.wasm           the compiled engine
 assets/svg/                logo and favicon
