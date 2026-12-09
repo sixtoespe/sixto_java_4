@@ -89,9 +89,6 @@ class Battle {
             if (e.target.id === 'again') this.playAgain();
             if (e.target.id === 'quit') this.quit();
         };
-        document.querySelector('#bye').onclick = e => {
-            if (e.target.id === 'back') { document.querySelector('#bye').hidden = true; this.engine.paused = false; this.playAgain(); }
-        };
 
         // start the 3D engine
         try {
@@ -283,6 +280,12 @@ class Battle {
         this.audio.stopMusic();
         this.engine.paused = true;
         ink.goodbye(this.winner, this.hero, this.villain);
+        // after the goodbye message, leave the game: close the tab if the browser allows it,
+        // otherwise go to a blank page (browsers only let a page close itself in some cases)
+        setTimeout(() => {
+            window.close();
+            setTimeout(() => location.replace('about:blank'), 200);
+        }, 1500);
     } // quit()
 
     static playAgain() {

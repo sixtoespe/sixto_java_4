@@ -177,7 +177,7 @@ class Printer {
         this.$('#end').hidden = true;
         this.$('#bye').innerHTML = `<h2>Thanks for playing!</h2>
           <p>${winner === 'Hero' ? hero.getType() + ' saved the day.' : 'Next time the heroes will win.'}</p>
-          <p>Marvel Warsim 3D</p><button id="back">Back to the game</button>`;
+          <p>Marvel Warsim 3D</p>`;
         this.$('#bye').hidden = false;
     } // goodbye()
 } // class
