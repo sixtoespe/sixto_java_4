@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvel Warsim</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Marvel <em>Warsim</em></h1><p>Pick a hero, a weapon and armour. A random villain will take you on.</p></header>
+
+<main id="pick">
+  <h2>Choose your hero</h2><div class="grid" id="gh"></div>
+  <h2>Choose your weapon</h2><div class="grid" id="gw"></div>
+  <h2>Choose your armour</h2><div class="grid" id="ga"></div>
+  <button id="go" disabled>Pick all three to fight</button>
+</main>
+
+<main id="arena" hidden>
+  <div class="top">Round <b id="rd">1</b><span id="turn"></span></div>
+  <div class="stage" id="stage">
+    <div class="fighter" id="hero"></div>
+    <div class="vs">VS</div>
+    <div class="fighter v" id="villain"></div>
+  </div>
+  <div class="ctrl" id="ctrl"></div>
+  <div class="log" id="log"></div>
+</main>
+
+<div class="end" id="end" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
