@@ -1,4 +1,4 @@
-# Java assignment 4
+# Marvel Warsim 3D
 
 A turn-based **hero vs villain** battle game with a real-time **3D arena**. The game rules are plain JavaScript classes; the 3D engine is written in **Rust** and compiled to **WebAssembly**. Music and sound effects are generated live in the browser in an 8-bit (NES-style) chiptune style.
 
@@ -6,15 +6,15 @@ A turn-based **hero vs villain** battle game with a real-time **3D arena**. The 
 
 ## Features
 
-- **3D fighters** in a software-rendered arena (Rust → WebAssembly): six characters, three armours and three weapons, all drawn from 3D shapes with per-pixel lighting and anti-aliasing.
+- **3D fighters** in a software-rendered arena (Rust → WebAssembly): sixteen characters, eight weapons and eight armours, all drawn from 3D shapes with per-pixel lighting and anti-aliasing.
 - **Animated combat**: fighters walk, swing, dodge, get knocked back, fall when defeated and celebrate when they win.
-- **Weapon effects**: close-range hits, laser shots from the Repulsor Gauntlet, thrown Vibranium Shield and Mjolnir, lightning strikes and shockwaves. Armour visibly wears down as it takes damage.
-- **Chiptune audio** (Web Audio API): an original theme for each of the six characters, plus hit, miss, victory, defeat, laser, clang, thunder and armour-break sounds. The hero and the villain have different "hurt" sounds.
+- **Weapon effects**: close-range hits, energy beams (Repulsor Gauntlet, Mystic Staff, Web Shooters), thrown weapons (Shield, Mjolnir, Stormbreaker, Claws, Spear), lightning strikes and shockwaves. Each of the 8 armours is visible on the head, chest, arms and legs, and visibly wears down as it takes damage.
+- **Chiptune audio** (Web Audio API): an original theme for each of the sixteen characters, plus hit, miss, victory, defeat, laser, clang, thunder and armour-break sounds. The hero and the villain have different "hurt" sounds.
 - **Sound and Music buttons** to switch everything on or off.
 - **5 background scenarios** (Enchanted Castle, Ember Citadel, Mystic Forest, Cosmic Rift, Golden City) in the style of the site header: stars, mist, skyline silhouette, floating lights and embers. The skyline is generated again every time, and *Play again* picks a new one.
 - **Battle journal** on the right with every move, hit, miss and armour change.
 - **Play again** and **Quit** after every battle.
-- Plain CSS with hex colours only, no build step, no frameworks.
+- Plain CSS with 3-letter hex colours only (one property per line), no build step, no frameworks.
 
 ## Run it
 
@@ -34,7 +34,7 @@ The compiled engine is embedded in `js/engine/wasmData.js`, so it also works fro
 | Attack | What happens |
 |---|---|
 | Quick Strike | close-range hit |
-| Power Shot | laser (Repulsor Gauntlet) or throw (Shield, Mjolnir) |
+| Power Shot | energy beam (Repulsor Gauntlet, Mystic Staff, Web Shooters) or a throw (all other weapons) |
 | Ultimate Move | heavy close-range hit |
 
 4. Reduce the enemy's health to 0 to win. Armour absorbs part of every hit but wears down.
@@ -46,8 +46,26 @@ The compiled engine is embedded in `js/engine/wasmData.js`, so it also works fro
 | Captain America | Red Skull |
 | Hulk | Thanos |
 | Spider-Man | Loki |
+| Iron Man | Ultron |
+| Thor | Hela |
+| Black Panther | Green Goblin |
+| Doctor Strange | Killmonger |
+| Captain Marvel | Venom |
 
-Weapons: Vibranium Shield, Repulsor Gauntlet, Mjolnir. Armour: Nano Suit (light), Vibranium Weave (medium), Hulkbuster (heavy).
+### Weapons and armour
+
+| Weapon | Style | | Armour | Protection |
+|---|---|---|---|---|
+| Vibranium Shield | light, easy to land | | Nano Suit | light |
+| Repulsor Gauntlet | balanced, beam | | Vibranium Weave | medium |
+| Mjolnir | heavy, lightning | | Hulkbuster | heavy |
+| Vibranium Claws | fast slashes | | Asgardian Plate | strong plate |
+| Stormbreaker | heaviest, lightning | | Kinetic Habit | absorbs energy |
+| Mystic Staff | magic bolt | | Tactical Kevlar | very light |
+| Web Shooters | light, very accurate | | Sorcerer's Mantle | light, magical |
+| Vibranium Spear | long reach | | Adamantium Plating | maximum |
+
+Any hero or villain can use any weapon and armour. The villain's choices are random.
 
 ### Game rules (from the class code)
 
@@ -59,13 +77,15 @@ Weapons: Vibranium Shield, Repulsor Gauntlet, Mjolnir. Armour: Nano Suit (light)
 
 ```
 index.html
-css/app.css                numbered regions, hex colours only
+README.md
+STYLE_GUIDE.md             formatting, naming and folder rules (with code snippets)
+css/app.css                numbered regions, hex colours only, one property per line
 js/
   Battle.js                main game loop and setup (like Battle.java)
   utility/                 Printer (all display), Validator (input check), Random, Art (menu SVG art)
-  warrior/                 Warrior + the six characters
-  weapon/                  Weapon + Vibranium Shield, Repulsor Gauntlet, Mjolnir
-  armour/                  Armour + Nano Suit, Vibranium Weave, Hulkbuster
+  warrior/                 Warrior + the sixteen characters
+  weapon/                  Weapon + the 8 weapons
+  armour/                  Armour + the 8 armours
   engine/Engine3D.js       loads the WebAssembly engine and draws it on the canvas
   engine/wasmData.js       the compiled engine as base64 (so file:// works)
   audio/AudioManager.js    chiptune music and sound effects
@@ -90,6 +110,10 @@ After building, re-embed the engine:
 ```bash
 python3 -c "import base64;print('const ENGINE_WASM_B64 = \"'+base64.b64encode(open('wasm/engine.wasm','rb').read()).decode()+'\";')" > js/engine/wasmData.js
 ```
+
+## Code style
+
+Naming, formatting, folder rules and recipes for adding a character, weapon or armour are in [STYLE_GUIDE.md](STYLE_GUIDE.md).
 
 ## Notes
 
