@@ -1,2 +1,98 @@
-# sixto_java_4
-This is the assignment 4 for Java
+# Java assignment 4
+
+A turn-based **hero vs villain** battle game with a real-time **3D arena**. The game rules are plain JavaScript classes; the 3D engine is written in **Rust** and compiled to **WebAssembly**. Music and sound effects are generated live in the browser in an 8-bit (NES-style) chiptune style.
+
+> College project (TriOS College), built on the *Warsim* class-code assignments, re-themed to the Marvel universe.
+
+## Features
+
+- **3D fighters** in a software-rendered arena (Rust → WebAssembly): six characters, three armours and three weapons, all drawn from 3D shapes with per-pixel lighting and anti-aliasing.
+- **Animated combat**: fighters walk, swing, dodge, get knocked back, fall when defeated and celebrate when they win.
+- **Weapon effects**: close-range hits, laser shots from the Repulsor Gauntlet, thrown Vibranium Shield and Mjolnir, lightning strikes and shockwaves. Armour visibly wears down as it takes damage.
+- **Chiptune audio** (Web Audio API): an original theme for each of the six characters, plus hit, miss, victory, defeat, laser, clang, thunder and armour-break sounds. The hero and the villain have different "hurt" sounds.
+- **Sound and Music buttons** to switch everything on or off.
+- **5 background scenarios** (Enchanted Castle, Ember Citadel, Mystic Forest, Cosmic Rift, Golden City) in the style of the site header: stars, mist, skyline silhouette, floating lights and embers. The skyline is generated again every time, and *Play again* picks a new one.
+- **Battle journal** on the right with every move, hit, miss and armour change.
+- **Play again** and **Quit** after every battle.
+- Plain CSS with hex colours only, no build step, no frameworks.
+
+## Run it
+
+No installation and no server needed:
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari).
+
+The compiled engine is embedded in `js/engine/wasmData.js`, so it also works from `file://`. Click anywhere once to allow audio (browsers block sound before the first click).
+
+## How to play
+
+1. **Pick** a hero, a weapon and armour. Your choice is shown live in 3D and the hero's theme plays.
+2. Press **FIGHT!** The villain is chosen at random.
+3. Each round, choose an attack:
+
+| Attack | What happens |
+|---|---|
+| Quick Strike | close-range hit |
+| Power Shot | laser (Repulsor Gauntlet) or throw (Shield, Mjolnir) |
+| Ultimate Move | heavy close-range hit |
+
+4. Reduce the enemy's health to 0 to win. Armour absorbs part of every hit but wears down.
+
+### Characters
+
+| Heroes | Villains |
+|---|---|
+| Captain America | Red Skull |
+| Hulk | Thanos |
+| Spider-Man | Loki |
+
+Weapons: Vibranium Shield, Repulsor Gauntlet, Mjolnir. Armour: Nano Suit (light), Vibranium Weave (medium), Hulkbuster (heavy).
+
+### Game rules (from the class code)
+
+- Hit chance = weapon hit chance + (weapon dexterity cost − dexterity / 10) + armour dexterity cost / 10 + attack choice × 2, so **heavier armour makes you slower and easier to miss with**.
+- Damage = base damage + strength / divisor + a random bonus.
+- The defender's armour reduces damage by protection / 10 and then wears down depending on its type.
+
+## Project structure
+
+```
+index.html
+css/app.css                numbered regions, hex colours only
+js/
+  Battle.js                main game loop and setup (like Battle.java)
+  utility/                 Printer (all display), Validator (input check), Random, Art (menu SVG art)
+  warrior/                 Warrior + the six characters
+  weapon/                  Weapon + Vibranium Shield, Repulsor Gauntlet, Mjolnir
+  armour/                  Armour + Nano Suit, Vibranium Weave, Hulkbuster
+  engine/Engine3D.js       loads the WebAssembly engine and draws it on the canvas
+  engine/wasmData.js       the compiled engine as base64 (so file:// works)
+  audio/AudioManager.js    chiptune music and sound effects
+  scene/SceneBackground.js backdrop generator for the five scenarios
+rust/                      source of the 3D engine
+wasm/engine.wasm           the compiled engine
+assets/svg/                logo and favicon
+```
+
+## The Rust / WebAssembly engine
+
+The engine in `rust/src` is a small software renderer: procedural meshes, a matrix stack, triangle rasterizer with a depth buffer, per-pixel lighting, 2x anti-aliasing, glowing beams and particles, and the character rig and animation state machine (`rig.rs`, `game.rs`). JavaScript calls its exports (`set_fighter`, `start_attack`, `tick`, `render`, ...) and receives events (hit, miss, attack finished, ...) that drive the game and the sounds.
+
+It is rendered at 1024 x 576 and drops to lower anti-aliasing automatically on slow computers.
+
+### Rebuilding
+
+The engine was built **offline** without the Rust standard library, using `rust/build_sandbox.sh` (needs `rustc` with `RUSTC_BOOTSTRAP` support and `wasm-ld`). A normal `cargo` build script is included as `rust/build_cargo.sh`; it has **not been tested**, so expect to adjust it.
+
+After building, re-embed the engine:
+
+```bash
+python3 -c "import base64;print('const ENGINE_WASM_B64 = \"'+base64.b64encode(open('wasm/engine.wasm','rb').read()).decode()+'\";')" > js/engine/wasmData.js
+```
+
+## Notes
+
+- Music and sounds are original compositions made for this project.
+- The Google Fonts link in `index.html` needs internet; without it the game falls back to system serif fonts.
+- Marvel characters and names belong to their owners; this is a non-commercial school project.
