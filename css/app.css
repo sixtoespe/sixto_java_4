@@ -335,38 +335,91 @@ h2 {
   position: relative; z-index: 3;
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 10px 22px;
-  background: linear-gradient(rgba(11, 8, 18, 0.92), rgba(11, 8, 18, 0.55));
-  border-bottom: 2px solid var(--gold-dark);
+  background: linear-gradient(#101e, #1018);
+  border-bottom: 2px solid #ca2;
 }
-#logo { width: 56px; height: 56px; filter: drop-shadow(0 0 8px rgba(201, 162, 39, 0.5)); transition: transform 0.25s; }
-#logo:hover { transform: rotate(-8deg) scale(1.08); }
-#logo img { width: 100%; height: 100%; display: block; }
+#logo { 
+  width: 56px; height: 56px; 
+  filter: drop-shadow(0 0 8px #ca28); 
+  transition: transform 0.25s; 
+}
+#logo:hover { 
+  transform: rotate(-8deg) scale(1.08); 
+}
+#logo img { 
+  width: 100%; height: 100%; display: block; 
+}
 #logoWordmark {
   font-family: "Cinzel Decorative", "Cinzel", serif;
-  font-size: 1.6rem; color: var(--cream);
-  text-shadow: 0 0 18px rgba(201, 162, 39, 0.55), 0 2px 4px rgba(0, 0, 0, 0.8);
+  font-size: 1.6rem; color: #eec;
+  text-shadow: 0 0 18px #ca28, 0 2px 4px #000c;
   line-height: 1.1;
 }
-#logoWordmark span { display: block; font-family: "MedievalSharp", cursive; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em; }
-#toolbar { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-#sceneBar { display: flex; gap: 6px; align-items: center; }
-#sceneBar::before { content: "Scenario"; font-family: "Cinzel", serif; font-size: 0.75rem; color: var(--gold); margin-right: 4px; }
-.sceneChip {
-  width: 38px; height: 38px; border-radius: 50%;
-  border: 2px solid #652; background: rgba(20, 11, 30, 0.8);
-  font-size: 1.15rem; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+#logoWordmark span { 
+  display: block; 
+  font-family: "MedievalSharp", cursive; 
+  font-size: 0.7rem; 
+  color: #ec6; 
+  letter-spacing: 0.05em; }
+#toolbar { 
+  margin-left: auto; 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  flex-wrap: wrap; 
 }
-.sceneChip:hover { transform: translateY(-2px); border-color: var(--gold); }
-.sceneChip.on { border-color: var(--gold); box-shadow: 0 0 12px var(--gold); background: rgba(80, 50, 110, 0.9); }
+#sceneBar { 
+  display: flex; 
+  gap: 6px; 
+  align-items: center;
+ }
+#sceneBar::before { 
+  content: "Scenario"; 
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem; 
+  color: #ec6; 
+  margin-right: 4px;
+ }
+.sceneChip {
+  width: 38px; 
+  height: 38px; 
+  border-radius: 50%;
+  border: 2px solid #652; 
+  background: #112c;
+  font-size: 1.15rem; 
+  cursor: pointer; 
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.sceneChip:hover { 
+  transform: translateY(-2px);
+  border-color: #ec6; 
+}
+.sceneChip.on { 
+  border-color: #ec6; 
+  box-shadow: 0 0 12px #ec6; 
+  background: #536e;
+}
 .toolBtn {
-  font-family: "Cinzel", serif; font-size: 0.8rem; font-weight: 600;
-  color: var(--cream); background: rgba(20, 11, 30, 0.85);
-  border: 2px solid var(--gold-dark); border-radius: 999px;
-  padding: 7px 14px; cursor: pointer;
+  font-family: "Cinzel", serif; 
+  font-size: 0.8rem; 
+  font-weight: 600;
+  color: #eec; 
+  background: #112d;
+  border: 2px solid #ca2; 
+  border-radius: 999px;
+  padding: 7px 14px; 
+  cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }
-.toolBtn:hover { background: rgba(70, 45, 100, 0.95); transform: translateY(-1px); }
-.toolBtn[aria-pressed="false"] { opacity: 0.6; border-color: #644; text-decoration: line-through; }
+.toolBtn:hover { 
+  background: #436e; 
+  transform: translateY(-1px); 
+}
+.toolBtn[aria-pressed="false"] { 
+  opacity: 0.6; 
+  border-color: #644; 
+  text-decoration: line-through; 
+}
 /* #endregion */
 
 /* #region 4. Layout */
