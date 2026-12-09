@@ -36,9 +36,7 @@ h2 {
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  --sky1: #101; --sky2: #112; --sky3: #224;
-  --sil: #124; --accent: #ec6; --mist: 20,16,28;
-  background: linear-gradient(to bottom, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%);
+  background: linear-gradient(to bottom, #101 0%, #112 55%, #224 100%);
   transition: background 0.8s;
 }
 #sceneBg .glowOrb {
@@ -46,79 +44,181 @@ h2 {
   left: 50%; bottom: 8%;
   width: 70vw; height: 40vh;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, #ec6 0%, transparent 70%);
   opacity: 0.16;
   pointer-events: none;
 }
 /* stars */
-.starLayer { position: absolute; inset: 0; pointer-events: none; }
+.starLayer { 
+  position: absolute; 
+  inset: 0; 
+  pointer-events: none; }
 .star {
   position: absolute; width: 2px; height: 2px; border-radius: 50%;
-  background: var(--cream);
+  background: #eec;
   animation: twinkle 3.5s ease-in-out infinite;
 }
 @keyframes twinkle {
-  0%, 100% { opacity: 0.15; transform: scale(1); }
-  50%      { opacity: 1;    transform: scale(1.6); }
+  0%, 100% { 
+    opacity: 0.15; 
+    transform: scale(1); 
+  }
+  50%      { 
+    opacity: 1;    
+    transform: scale(1.6); }
 }
 /* drifting mist */
-.mistLayer { position: absolute; inset: auto 0 0 0; height: 50%; pointer-events: none; overflow: hidden; }
+.mistLayer { 
+  position: absolute;
+  inset: auto 0 0 0; 
+  height: 50%; 
+  pointer-events: none; 
+  overflow: hidden; }
 .mistBand {
-  position: absolute; bottom: 0; width: 220%; height: 100%;
-  background: linear-gradient(to top, rgba(var(--mist), 0.9), rgba(var(--mist), 0));
+  position: absolute; 
+  bottom: 0; 
+  width: 220%; 
+  height: 100%;
+  background: linear-gradient(to top, #212, transparent);
   opacity: 0.55;
   animation: driftMist 32s linear infinite;
 }
-.mistBand.mistBandAlt { animation-duration: 46s; animation-direction: reverse; opacity: 0.35; }
+.mistBand.mistBandAlt { 
+  animation-duration: 46s; 
+  animation-direction: reverse; 
+  opacity: 0.35; 
+}
 @keyframes driftMist {
-  from { transform: translateX(-10%); }
-  to   { transform: translateX(-55%); }
+  from { 
+    transform: translateX(-10%); 
+  }
+  to   { 
+    transform: translateX(-55%); 
+  }
 }
 /* skyline silhouette (castle / ruins / forest / rocks / city) */
 .castleSilhouette {
-  position: absolute; left: 0; bottom: -2px;
-  width: 100%; height: 38vh;
-  fill: var(--sil);
+  position: absolute; 
+  left: 0; 
+  bottom: -2px;
+  width: 100%; 
+  height: 38vh;
+  fill: #124;
   pointer-events: none;
 }
-.castleSilhouette.farLayer { fill: var(--sil); opacity: 0.55; bottom: 3vh; height: 34vh; }
-.castleSilhouette .window { fill: var(--accent); animation: flicker 4s ease-in-out infinite; }
+.castleSilhouette.farLayer { 
+  fill: #124; 
+  opacity: 0.55; 
+  bottom: 3vh; 
+  height: 34vh;
+}
+.castleSilhouette .window { 
+  fill: #ec6; 
+  animation: flicker 4s ease-in-out infinite; 
+}
 @keyframes flicker {
-  0%, 100% { opacity: 0.35; }
-  45%      { opacity: 0.95; }
-  55%      { opacity: 0.5; }
+  0%, 100% { 
+    opacity: 0.35; 
+  }
+  45%      { 
+    opacity: 0.95; 
+  }
+  55%      { 
+    opacity: 0.5; 
+  }
 }
 /* floating candles / lanterns / fireflies / shards */
-.candleLayer { position: absolute; inset: 0; pointer-events: none; }
-.orb { position: absolute; width: 10px; height: 34px; animation: candleFloat 10s ease-in-out infinite; }
-.orb .wax { position: absolute; bottom: 0; width: 100%; height: 26px; background: var(--cream); border-radius: 2px; }
+.candleLayer { 
+  position: absolute; 
+  inset: 0; 
+  pointer-events: none; 
+}
+.orb { 
+  position: absolute; 
+  width: 10px; 
+  height: 34px; 
+  animation: candleFloat 10s ease-in-out infinite;
+ }
+.orb .wax { 
+  position: absolute; 
+  bottom: 0; 
+  width: 100%; 
+  height: 26px; 
+  background: #eec; 
+  border-radius: 2px;
+ }
 .orb .flame {
-  position: absolute; top: -10px; left: 50%; width: 8px; height: 14px; transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, #fec 0%, var(--accent) 55%, transparent 80%);
+  position: absolute; 
+  top: -10px; 
+  left: 50%; 
+  width: 8px; 
+  height: 14px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, #fec 0%, #ec6 55%, transparent 80%);
   border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  box-shadow: 0 0 12px 4px var(--accent);
+  box-shadow: 0 0 12px 4px #ec6;
   animation: flicker 2.2s ease-in-out infinite;
 }
-.orb.firefly, .orb.ember, .orb.shard, .orb.lantern { height: 14px; width: 14px; }
-.orb.firefly .flame, .orb.ember .flame { top: 0; border-radius: 50%; width: 6px; height: 6px; }
-.orb.shard .flame { top: 0; width: 8px; height: 18px; border-radius: 2px; transform: translateX(-50%) rotate(25deg); background: linear-gradient(var(--cream), var(--accent)); }
-.orb.lantern .flame { top: 0; width: 12px; height: 16px; border-radius: 3px; background: radial-gradient(ellipse at center, #fec, var(--accent)); }
+.orb.firefly, .orb.ember, .orb.shard, .orb.lantern { 
+  height: 14px; 
+  width: 14px; 
+}
+.orb.firefly .flame, .orb.ember .flame { 
+  top: 0; 
+  border-radius: 50%; 
+  width: 6px; 
+  height: 6px; 
+}
+.orb.shard .flame { 
+  top: 0; 
+  width: 8px;
+  height: 18px;
+  border-radius: 2px; 
+  transform: translateX(-50%) rotate(25deg); 
+  background: linear-gradient(#eec, #ec6); 
+}
+.orb.lantern .flame {
+  top: 0; width: 12px;
+  height: 16px; 
+  border-radius: 3px; 
+  background: radial-gradient(ellipse at center, #fec, #ec6); 
+}
 @keyframes candleFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-16px); }
+  0%, 100% { 
+   transform: translateY(0);
+   }
+  50%      { 
+   transform: translateY(-16px);
+   }
 }
 /* rising embers */
-.emberLayer { position: absolute; inset: 0; pointer-events: none; }
+.emberLayer { 
+  position: absolute; 
+  inset: 0; 
+  pointer-events: none;
+ }
 .ember {
-  position: absolute; bottom: 0; width: 3px; height: 3px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 6px 2px var(--accent);
-  animation-name: emberRise; animation-timing-function: ease-in; animation-iteration-count: infinite;
+  position: absolute;
+  bottom: 0; 
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ec6;
+  box-shadow: 0 0 6px 2px #ec6;
+  animation-name: emberRise; 
+  animation-timing-function: ease-in; 
+  animation-iteration-count: infinite;
 }
 @keyframes emberRise {
-  0%   { transform: translate(0, 0); opacity: 0; }
-  10%  { opacity: 1; }
-  100% { transform: translate(var(--drift, 20px), -70vh); opacity: 0; }
+  0%   { 
+    transform: translate(0, 0); opacity: 0; 
+  }
+  10%  { 
+    opacity: 1;
+   }
+  100% { 
+    transform: translate(var(--drift, 20px), -70vh); opacity: 0;
+   }
 }
 /* #endregion */
 
