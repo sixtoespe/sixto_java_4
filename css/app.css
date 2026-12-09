@@ -1,0 +1,344 @@
+/* ============================================================
+   app.css  -  Marvel Warsim 3D
+   Same numbered-region layout as the earlier assignments.
+   1. Reset & variables   2. Page background (scenario)
+   3. Top bar             4. Layout
+   5. Stage & HUD         6. Pick menus
+   7. Controls            8. Journal
+   9. End screen         10. Footer & responsive
+   ============================================================ */
+
+/* #region 1. Reset & variables */
+:root {
+  --ink: #0b0812;
+  --panel: rgba(20, 11, 30, 0.82);
+  --gold: #e8c766;
+  --gold-dark: #c9a227;
+  --cream: #f3e6c9;
+  --red: #c1121f;
+  --blue: #3b82f6;
+  --cyan: #67e8f9;
+  --green: #3ddc84;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: var(--ink);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+h2 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  margin: 22px 0 8px;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+/* #endregion */
+
+/* #region 2. Page background (scenario) */
+#sceneBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  --sky1: #0b0812; --sky2: #180f28; --sky3: #2a1b40;
+  --sil: #112244; --accent: #e8c766; --mist: 20,16,28;
+  background: linear-gradient(to bottom, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%);
+  transition: background 0.8s;
+}
+#sceneBg .glowOrb {
+  position: absolute;
+  left: 50%; bottom: 8%;
+  width: 70vw; height: 40vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 70%);
+  opacity: 0.16;
+  pointer-events: none;
+}
+/* stars */
+.starLayer { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: var(--cream);
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.6); }
+}
+/* drifting mist */
+.mistLayer { position: absolute; inset: auto 0 0 0; height: 50%; pointer-events: none; overflow: hidden; }
+.mistBand {
+  position: absolute; bottom: 0; width: 220%; height: 100%;
+  background: linear-gradient(to top, rgba(var(--mist), 0.9), rgba(var(--mist), 0));
+  opacity: 0.55;
+  animation: driftMist 32s linear infinite;
+}
+.mistBand.mistBandAlt { animation-duration: 46s; animation-direction: reverse; opacity: 0.35; }
+@keyframes driftMist {
+  from { transform: translateX(-10%); }
+  to   { transform: translateX(-55%); }
+}
+/* skyline silhouette (castle / ruins / forest / rocks / city) */
+.castleSilhouette {
+  position: absolute; left: 0; bottom: -2px;
+  width: 100%; height: 38vh;
+  fill: var(--sil);
+  pointer-events: none;
+}
+.castleSilhouette.farLayer { fill: var(--sil); opacity: 0.55; bottom: 3vh; height: 34vh; }
+.castleSilhouette .window { fill: var(--accent); animation: flicker 4s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { opacity: 0.35; }
+  45%      { opacity: 0.95; }
+  55%      { opacity: 0.5; }
+}
+/* floating candles / lanterns / fireflies / shards */
+.candleLayer { position: absolute; inset: 0; pointer-events: none; }
+.orb { position: absolute; width: 10px; height: 34px; animation: candleFloat 10s ease-in-out infinite; }
+.orb .wax { position: absolute; bottom: 0; width: 100%; height: 26px; background: var(--cream); border-radius: 2px; }
+.orb .flame {
+  position: absolute; top: -10px; left: 50%; width: 8px; height: 14px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, #fff4cf 0%, var(--accent) 55%, transparent 80%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 12px 4px var(--accent);
+  animation: flicker 2.2s ease-in-out infinite;
+}
+.orb.firefly, .orb.ember, .orb.shard, .orb.lantern { height: 14px; width: 14px; }
+.orb.firefly .flame, .orb.ember .flame { top: 0; border-radius: 50%; width: 6px; height: 6px; }
+.orb.shard .flame { top: 0; width: 8px; height: 18px; border-radius: 2px; transform: translateX(-50%) rotate(25deg); background: linear-gradient(var(--cream), var(--accent)); }
+.orb.lantern .flame { top: 0; width: 12px; height: 16px; border-radius: 3px; background: radial-gradient(ellipse at center, #fff4cf, var(--accent)); }
+@keyframes candleFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+/* rising embers */
+.emberLayer { position: absolute; inset: 0; pointer-events: none; }
+.ember {
+  position: absolute; bottom: 0; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px 2px var(--accent);
+  animation-name: emberRise; animation-timing-function: ease-in; animation-iteration-count: infinite;
+}
+@keyframes emberRise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate(var(--drift, 20px), -70vh); opacity: 0; }
+}
+/* #endregion */
+
+/* #region 3. Top bar */
+#topBar {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 22px;
+  background: linear-gradient(rgba(11, 8, 18, 0.92), rgba(11, 8, 18, 0.55));
+  border-bottom: 2px solid var(--gold-dark);
+}
+#logo { width: 56px; height: 56px; filter: drop-shadow(0 0 8px rgba(201, 162, 39, 0.5)); transition: transform 0.25s; }
+#logo:hover { transform: rotate(-8deg) scale(1.08); }
+#logo img { width: 100%; height: 100%; display: block; }
+#logoWordmark {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 1.6rem; color: var(--cream);
+  text-shadow: 0 0 18px rgba(201, 162, 39, 0.55), 0 2px 4px rgba(0, 0, 0, 0.8);
+  line-height: 1.1;
+}
+#logoWordmark span { display: block; font-family: "MedievalSharp", cursive; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em; }
+#toolbar { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#sceneBar { display: flex; gap: 6px; align-items: center; }
+#sceneBar::before { content: "Scenario"; font-family: "Cinzel", serif; font-size: 0.75rem; color: var(--gold); margin-right: 4px; }
+.sceneChip {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid #6a5a2a; background: rgba(20, 11, 30, 0.8);
+  font-size: 1.15rem; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.sceneChip:hover { transform: translateY(-2px); border-color: var(--gold); }
+.sceneChip.on { border-color: var(--gold); box-shadow: 0 0 12px var(--gold); background: rgba(80, 50, 110, 0.9); }
+.toolBtn {
+  font-family: "Cinzel", serif; font-size: 0.8rem; font-weight: 600;
+  color: var(--cream); background: rgba(20, 11, 30, 0.85);
+  border: 2px solid var(--gold-dark); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.toolBtn:hover { background: rgba(70, 45, 100, 0.95); transform: translateY(-1px); }
+.toolBtn[aria-pressed="false"] { opacity: 0.6; border-color: #6a4a4a; text-decoration: line-through; }
+/* #endregion */
+
+/* #region 4. Layout */
+#game {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 16px 20px 30px;
+  align-items: start;
+}
+#arenaCol { min-width: 0; }
+/* #endregion */
+
+/* #region 5. Stage & HUD */
+#stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--gold-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 75%, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.45));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+#stage::after {   /* darker ground at the bottom of the arena */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 38%;
+  background: linear-gradient(transparent, rgba(5, 3, 10, 0.65)); pointer-events: none;
+}
+#stage.shake { animation: shake 0.45s; }
+#view { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+#loading {
+  position: absolute; inset: 0; z-index: 6; display: grid; place-content: center;
+  font-family: "Cinzel", serif; font-size: 1.3rem; color: var(--gold); background: rgba(11, 8, 18, 0.85);
+}
+#previewName {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 10px; text-align: center;
+  font-family: "Cinzel Decorative", serif; font-size: 1.3rem; color: var(--cream); text-shadow: 0 0 14px #000;
+}
+#hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.hudCard {
+  position: absolute; top: 10px; width: 34%;
+  background: var(--panel); border: 2px solid var(--gold-dark); border-radius: 10px;
+  padding: 6px 10px 7px;
+}
+.hudCard.hero { left: 10px; }
+.hudCard.villain { right: 10px; text-align: right; border-color: #8b1e1e; }
+.nm { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.05rem; color: var(--cream); }
+.bar { height: 13px; background: rgba(0, 0, 0, 0.6); border: 2px solid var(--cream); border-radius: 8px; overflow: hidden; margin: 3px 0; }
+.villain .bar i { margin-left: auto; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--green); transition: width 0.7s; }
+.bar i.mid { background: #ffd23f; } .bar i.low { background: #ff4d4d; }
+.bar.ar { height: 9px; } .bar.ar i { background: var(--cyan); }
+.nums { font-size: 0.78rem; color: #d8d0ee; line-height: 1.2; }
+.chips { font-size: 0.74rem; color: #b9a8d8; }
+#roundBanner {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  text-align: center; font-family: "Cinzel", serif; font-weight: 700; font-size: 1.15rem; color: var(--gold);
+  text-shadow: 0 2px 6px #000;
+}
+#roundBanner span { display: block; font-family: "EB Garamond", serif; font-style: italic; font-weight: 400; font-size: 0.85rem; color: var(--cyan); white-space: nowrap; }
+#floats { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.float {
+  position: absolute; transform: translate(-50%, -50%);
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 2.2rem; color: #fff;
+  text-shadow: 3px 3px 0 var(--red), -2px -2px 0 #000;
+  animation: floatUp 1.3s forwards;
+}
+.float.miss { color: var(--cyan); font-size: 1.6rem; text-shadow: 2px 2px 0 #000; }
+#flash { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #fff; opacity: 0; }
+#flash.on { animation: flashAnim 0.25s; }
+@keyframes floatUp { to { transform: translate(-50%, -150%) scale(1.3); opacity: 0; } }
+@keyframes flashAnim { 0% { opacity: 0.55; } 100% { opacity: 0; } }
+@keyframes shake {
+  25% { transform: translate(-7px, 4px); } 50% { transform: translate(6px, -4px); } 75% { transform: translate(-4px, -3px); }
+}
+/* #endregion */
+
+/* #region 6. Pick menus */
+#pick { margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.card {
+  background: var(--panel); border: 2px solid #6a5a2a; border-radius: 12px;
+  padding: 8px; text-align: center; cursor: pointer; color: inherit; font: inherit;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.card:focus-visible { outline: 3px solid var(--gold); }
+.card.on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(232, 199, 102, 0.35), 0 0 22px rgba(232, 199, 102, 0.55); background: rgba(70, 45, 100, 0.9); }
+.card svg { width: 100%; height: 120px; }
+.card b { display: block; font-family: "Cinzel", serif; font-size: 0.95rem; }
+.card small { color: #bfaedd; }
+#go {
+  display: block; margin: 22px auto 6px; padding: 12px 38px;
+  font-family: "Cinzel Decorative", serif; font-size: 1.35rem; font-weight: 700;
+  color: var(--cream); background: linear-gradient(#a3151f, #6e0c14);
+  border: 3px solid var(--gold); border-radius: 10px; cursor: pointer;
+  box-shadow: 0 5px 0 #3a0508, 0 0 20px rgba(201, 162, 39, 0.35);
+}
+#go:hover:not(:disabled) { filter: brightness(1.15); }
+#go:disabled { background: #3a3550; border-color: #6a6485; box-shadow: none; cursor: not-allowed; font-size: 1rem; }
+/* #endregion */
+
+/* #region 7. Controls */
+#ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 6px; }
+#ctrl button {
+  padding: 11px 22px; font-family: "Cinzel", serif; font-weight: 700; font-size: 1rem;
+  color: var(--ink); background: linear-gradient(var(--gold), var(--gold-dark));
+  border: 2px solid var(--cream); border-radius: 10px; cursor: pointer;
+  box-shadow: 0 4px 0 #6a5a2a; transition: transform 0.1s;
+}
+#ctrl button:hover:not(:disabled) { transform: translateY(-2px); }
+#ctrl button small { display: block; font-family: "EB Garamond", serif; font-weight: 400; font-size: 0.75rem; }
+#ctrl button:disabled { opacity: 0.45; cursor: wait; }
+/* #endregion */
+
+/* #region 8. Journal (right side) */
+#journal {
+  position: sticky; top: 12px;
+  height: calc(100vh - 110px); min-height: 360px; max-height: 760px;
+  display: flex; flex-direction: column;
+  background: var(--panel); border: 2px solid var(--gold-dark); border-radius: 12px;
+  padding: 4px 14px 12px;
+}
+#journal h2 { margin: 10px 0 8px; text-align: center; border-bottom: 1px solid rgba(201, 162, 39, 0.4); padding-bottom: 8px; }
+#log { flex: 1; overflow-y: auto; font-size: 0.95rem; padding-right: 4px; }
+#log p { margin: 0 0 6px; padding: 4px 8px; border-left: 3px solid #555; background: rgba(255, 255, 255, 0.03); border-radius: 0 6px 6px 0; animation: logIn 0.35s; }
+#log .h { border-color: var(--cyan); color: #c8f4ff; }
+#log .v { border-color: #ff6b6b; color: #ffc4c4; }
+#log .a { border-color: #c17bff; color: #e5c4ff; }
+#log .m { border-color: var(--gold); color: #ffe9a8; }
+#log .r { border: none; background: none; text-align: center; font-family: "Cinzel", serif; color: var(--gold); margin-top: 10px; letter-spacing: 0.1em; }
+@keyframes logIn { from { opacity: 0; transform: translateX(14px); } }
+/* #endregion */
+
+/* #region 9. End screen (play again) */
+#end {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; gap: 12px; text-align: center;
+  background: rgba(8, 5, 14, 0.82); backdrop-filter: blur(5px); padding: 20px;
+  animation: fadeIn 0.6s;
+}
+#end h2 { font-family: "Cinzel Decorative", serif; font-size: clamp(3rem, 10vw, 6rem); margin: 0; text-shadow: 0 0 30px currentColor; }
+#end .win { color: var(--gold); }
+#end .lose { color: #ff4d5a; }
+#end p { font-size: 1.3rem; margin: 0; }
+#end button {
+  padding: 13px 34px; font-family: "Cinzel", serif; font-weight: 700; font-size: 1.2rem;
+  color: var(--ink); background: linear-gradient(var(--gold), var(--gold-dark));
+  border: 3px solid var(--cream); border-radius: 12px; cursor: pointer; box-shadow: 0 5px 0 #6a5a2a;
+}
+#end small { display: block; color: #bfaedd; margin-top: 8px; }
+@keyframes fadeIn { from { opacity: 0; } }
+/* #endregion */
+
+/* #region 10. Footer & responsive */
+footer { position: relative; z-index: 2; text-align: center; padding: 14px; font-size: 0.85rem; color: #bfaedd; border-top: 1px solid rgba(201, 162, 39, 0.35); background: rgba(11, 8, 18, 0.7); }
+.gold { color: var(--gold); }
+@media (max-width: 1000px) {
+  #game { grid-template-columns: 1fr; }
+  #journal { position: static; height: 320px; min-height: 0; }
+  #logoWordmark { font-size: 1.2rem; }
+  .hudCard { width: 38%; }
+}
+@media (max-width: 600px) {
+  .hudCard .nums, .hudCard .chips { display: none; }
+  .nm { font-size: 0.85rem; }
+  #sceneBar::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* #endregion */

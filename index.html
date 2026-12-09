@@ -1,33 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marvel Warsim</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="description" content="Marvel Warsim 3D - a 3D hero vs villain battle game powered by Rust + WebAssembly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Marvel Warsim 3D</title>
 </head>
 <body>
-<header><h1>Marvel <em>Warsim</em></h1><p>Pick a hero, a weapon and armour. A random villain will take you on.</p></header>
+  <!-- animated scenario backdrop (built by SceneBackground.js) -->
+  <div id="sceneBg"></div>
 
-<main id="pick">
-  <h2>Choose your hero</h2><div class="grid" id="gh"></div>
-  <h2>Choose your weapon</h2><div class="grid" id="gw"></div>
-  <h2>Choose your armour</h2><div class="grid" id="ga"></div>
-  <button id="go" disabled>Pick all three to fight</button>
-</main>
+  <!-- ===== top bar ===== -->
+  <header id="topBar">
+    <a id="logo" href="index.html" title="home"><img src="assets/svg/logo-mark.svg" alt="Marvel Warsim emblem"></a>
+    <div id="logoWordmark">Marvel Warsim 3D<span>hero vs villain &middot; Rust + WebAssembly</span></div>
+    <div id="toolbar">
+      <div id="sceneBar" role="group" aria-label="Choose a background scenario"></div>
+      <button id="soundBtn" class="toolBtn" title="Turn all sound on / off" aria-pressed="true">🔊 <span>Sound on</span></button>
+      <button id="musicBtn" class="toolBtn" title="Turn the music on / off" aria-pressed="true">🎵 <span>Music on</span></button>
+    </div>
+  </header>
 
-<main id="arena" hidden>
-  <div class="top">Round <b id="rd">1</b><span id="turn"></span></div>
-  <div class="stage" id="stage">
-    <div class="fighter" id="hero"></div>
-    <div class="vs">VS</div>
-    <div class="fighter v" id="villain"></div>
-  </div>
-  <div class="ctrl" id="ctrl"></div>
-  <div class="log" id="log"></div>
-</main>
+  <!-- ===== game ===== -->
+  <main id="game">
+    <section id="arenaCol">
+      <div id="stage">
+        <canvas id="view" width="1024" height="576"></canvas>
+        <div id="hud" hidden>
+          <div class="hudCard hero" id="hero"></div>
+          <div id="roundBanner">Round <b id="rd">1</b><span id="turn"></span></div>
+          <div class="hudCard villain" id="villain"></div>
+        </div>
+        <div id="floats"></div>
+        <div id="flash"></div>
+        <div id="loading">Loading the 3D engine&hellip;</div>
+        <div id="previewName" hidden></div>
+      </div>
 
-<div class="end" id="end" hidden></div>
-<script src="script.js"></script>
+      <!-- attack buttons (battle) -->
+      <div id="ctrl" hidden></div>
+
+      <!-- pick screen -->
+      <div id="pick">
+        <h2>Choose your hero</h2><div class="grid" id="gh"></div>
+        <h2>Choose your weapon</h2><div class="grid" id="gw"></div>
+        <h2>Choose your armour</h2><div class="grid" id="ga"></div>
+        <button id="go" disabled>Pick all three to fight</button>
+      </div>
+    </section>
+
+    <!-- battle journal, to the right -->
+    <aside id="journal">
+      <h2>Battle Journal</h2>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <!-- play again -->
+  <div id="end" hidden></div>
+
+  <footer>
+    &copy; <span id="year"></span> <span class="gold">Marvel Warsim 3D</span> &mdash; a college project. 3D engine written in Rust, compiled to WebAssembly.
+  </footer>
+
+  <!-- same order as the Java packages: utility, warrior, weapon, armour, then the main game -->
+  <script src="js/utility/Random.js"></script>
+  <script src="js/utility/Art.js"></script>
+  <script src="js/utility/Validator.js"></script>
+  <script src="js/utility/Printer.js"></script>
+
+  <script src="js/warrior/Warrior.js"></script>
+  <script src="js/warrior/CaptainAmerica.js"></script>
+  <script src="js/warrior/Hulk.js"></script>
+  <script src="js/warrior/SpiderMan.js"></script>
+  <script src="js/warrior/RedSkull.js"></script>
+  <script src="js/warrior/Thanos.js"></script>
+  <script src="js/warrior/Loki.js"></script>
+
+  <script src="js/weapon/Weapon.js"></script>
+  <script src="js/weapon/VibraniumShield.js"></script>
+  <script src="js/weapon/RepulsorGauntlet.js"></script>
+  <script src="js/weapon/Mjolnir.js"></script>
+
+  <script src="js/armour/Armour.js"></script>
+  <script src="js/armour/NanoSuit.js"></script>
+  <script src="js/armour/VibraniumWeave.js"></script>
+  <script src="js/armour/Hulkbuster.js"></script>
+
+  <!-- 3D engine, sound and scenery -->
+  <script src="js/engine/wasmData.js"></script>
+  <script src="js/engine/Engine3D.js"></script>
+  <script src="js/audio/AudioManager.js"></script>
+  <script src="js/scene/SceneBackground.js"></script>
+
+  <script src="js/Battle.js"></script>
 </body>
 </html>
