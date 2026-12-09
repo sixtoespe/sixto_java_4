@@ -10,11 +10,12 @@
 
 // #region Scenarios
 const SCENES = [
-  { name: 'Enchanted Castle', icon: '🏰', skyline: 'castle', orbs: 'candle', sky: ['#0b0812', '#180f28', '#2a1b40'], sil: '#112244', accent: '#e8c766', mist: '20,16,28', stars: 90 },
-  { name: 'Ember Citadel',    icon: '🔥', skyline: 'ruins',  orbs: 'ember',  sky: ['#14070a', '#3a0f10', '#7a2a12'], sil: '#2a0d0c', accent: '#ff8a3d', mist: '40,12,8',  stars: 40 },
-  { name: 'Mystic Forest',    icon: '🌲', skyline: 'forest', orbs: 'firefly', sky: ['#04100d', '#0b2a22', '#1b4a3b'], sil: '#06241c', accent: '#7dffb0', mist: '10,32,26', stars: 60 },
-  { name: 'Cosmic Rift',      icon: '🌌', skyline: 'rocks',  orbs: 'shard',  sky: ['#07041a', '#241055', '#5b1d8a'], sil: '#190a40', accent: '#d58bff', mist: '30,12,60', stars: 150 },
-  { name: 'Golden City',      icon: '🌆', skyline: 'city',   orbs: 'lantern', sky: ['#120b1f', '#4a2350', '#c9703a'], sil: '#1a1030', accent: '#ffd36b', mist: '60,30,40', stars: 35 }
+  // the colours of each scenario live in css/app.css (#sceneBg[data-scene="..."])
+  { name: 'Enchanted Castle', icon: '🏰', skyline: 'castle', orbs: 'candle',  stars: 90 },
+  { name: 'Ember Citadel',    icon: '🔥', skyline: 'ruins',  orbs: 'ember',   stars: 40 },
+  { name: 'Mystic Forest',    icon: '🌲', skyline: 'forest', orbs: 'firefly', stars: 60 },
+  { name: 'Cosmic Rift',      icon: '🌌', skyline: 'rocks',  orbs: 'shard',   stars: 150 },
+  { name: 'Golden City',      icon: '🌆', skyline: 'city',   orbs: 'lantern', stars: 35 }
 ];
 // #endregion
 
@@ -58,9 +59,6 @@ class SceneBackground {
     this.index = i;
     const s = SCENES[i];
     const rand = SceneBackground.rng((Math.random() * 4294967296) | 0);
-    const st = this.root.style;
-    st.setProperty('--sky1', s.sky[0]); st.setProperty('--sky2', s.sky[1]); st.setProperty('--sky3', s.sky[2]);
-    st.setProperty('--sil', s.sil); st.setProperty('--accent', s.accent); st.setProperty('--mist', s.mist);
     this.root.dataset.scene = s.skyline;
     this.far.innerHTML = this.skyline(s.skyline, rand, true);
     this.near.innerHTML = this.skyline(s.skyline, rand, false);

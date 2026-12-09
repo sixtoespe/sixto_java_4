@@ -74,7 +74,11 @@ fn tint(s: usize) -> (f32, f32, f32) {
     unsafe {
         let c = CHAR_OF[s];
         if c == 3 { (1.0, 0.2, 0.15) } else if c == 4 { (0.8, 0.3, 1.0) } else if c == 5 { (0.3, 1.0, 0.5) }
-        else if c == 1 { (0.5, 1.0, 0.3) } else if c == 2 { (1.0, 0.8, 0.9) } else { (0.4, 0.8, 1.0) }
+        else if c == 1 { (0.5, 1.0, 0.3) } else if c == 2 { (1.0, 0.8, 0.9) } else if c == 6 { (0.6, 0.95, 1.0) }
+        else if c == 7 { (0.7, 0.85, 1.0) } else if c == 8 { (0.8, 0.5, 1.0) } else if c == 9 { (1.0, 0.65, 0.2) }
+        else if c == 10 { (1.0, 0.85, 0.3) } else if c == 11 { (1.0, 0.15, 0.1) } else if c == 12 { (0.2, 1.0, 0.55) }
+        else if c == 13 { (1.0, 0.6, 0.1) } else if c == 14 { (1.0, 0.8, 0.3) } else if c == 15 { (0.9, 0.9, 1.0) }
+        else { (0.4, 0.8, 1.0) }
     }
 }
 
@@ -421,14 +425,17 @@ fn draw_thrown(s: usize, x: f32, y: f32, z: f32, spin: f32) {
         MFLASH = 0.0;
         // camera
         let mut ex = CAM[0]; let mut ey = CAM[1]; let mut ez = CAM[2]; let mut tx = CAM[3]; let mut ty = CAM[4]; let tz = CAM[5];
-        if MODE == 0 { ex = 0.0; ey = 2.6; ez = 8.2; tx = 0.0; ty = 2.0; }
+        if MODE == 0 {
+            let big = char_scale(CHAR_OF[0]) * (if ARM_OF[0] == 2 { 1.12 } else { 1.0 });
+            ex = 0.0; ey = 2.6 + 0.8 * (big - 1.0); ez = 6.6 + 1.8 * big; tx = 0.0; ty = 2.0 + 0.8 * (big - 1.0);
+        }
         else {
             // big fighters (Hulk, Thanos, Hulkbuster) need the camera further back
             let mut big = 1.0;
             let mut q = 0;
             while q < 2 {
                 let c = CHAR_OF[q];
-                let mut sc = if c == 1 { 1.32 } else if c == 4 { 1.40 } else { 1.0 };
+                let mut sc = char_scale(c);
                 if ARM_OF[q] == 2 { sc *= 1.12; }
                 if sc > big { big = sc; }
                 q += 1;

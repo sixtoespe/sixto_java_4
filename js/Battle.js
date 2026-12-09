@@ -21,8 +21,11 @@ class Battle {
     static villainMaxHealth; static villainMaxArmour;
 
     // the three choices in every menu
-    static HEROES = [CaptainAmerica, Hulk, SpiderMan];
-    static VILLAINS = [RedSkull, Thanos, Loki];
+    static HEROES = [CaptainAmerica, Hulk, SpiderMan, IronMan, Thor, BlackPanther, DoctorStrange, CaptainMarvel];
+    static VILLAINS = [RedSkull, Thanos, Loki, Ultron, Hela, GreenGoblin, Killmonger, Venom];
+    // the 3D engine's character number for every menu choice (0-based position in HEROES / VILLAINS)
+    static HERO_IDS = [0, 1, 2, 6, 7, 8, 9, 10];
+    static VILLAIN_IDS = [3, 4, 5, 11, 12, 13, 14, 15];
     static WEAPONS = [VibraniumShield, RepulsorGauntlet, Mjolnir];
     static ARMOURS = [NanoSuit, VibraniumWeave, Hulkbuster];
 
@@ -67,7 +70,7 @@ class Battle {
         const pick = (box, key) => e => {
             const card = e.target.closest('.card');
             if (!card) return;
-            const choice = vlad.val(card.dataset.n, this.minChoice, this.maxChoice);
+            const choice = vlad.val(card.dataset.n, this.minChoice, key === 'h' ? this.HEROES.length : this.maxChoice);
             if (choice !== 0) {
                 this.picks[key] = choice;
                 ink.markPick(box, card);
@@ -105,16 +108,17 @@ class Battle {
 
     //===============>>
     //== menu preview: your choices shown live in 3D
-    static previewHero() { return (this.picks.h || 1) - 1; }
+    static previewHero() { return this.HERO_IDS[(this.picks.h || 1) - 1]; }   // engine id (for music + 3D)
 
     static preview() {
         const h = this.previewHero(), w = (this.picks.w || 1) - 1, a = (this.picks.a || 1) - 1;
+        const pos = (this.picks.h || 1) - 1;
         if (!this.engine.x) return;
         this.engine.setMode(0);
         this.engine.setFighter(0, h, w, a);
         this.engine.setVisible(0, true);
         this.engine.setVisible(1, false);
-        const hero = new this.HEROES[h]();
+        const hero = new this.HEROES[pos]();
         ink.previewName(`${hero.getType()} · ${new this.WEAPONS[w]().getType()} · ${new this.ARMOURS[a]().getType()}`);
     } // preview()
 
@@ -154,7 +158,7 @@ class Battle {
         this.isHeroTurn = !this.isHeroTurn;
 
         //===== Villain Setup =====>>
-        this.villainPicks = {h: randNum.nextInt(3) + 1, w: randNum.nextInt(3) + 1, a: randNum.nextInt(3) + 1};
+        this.villainPicks = {h: randNum.nextInt(this.VILLAINS.length) + 1, w: randNum.nextInt(3) + 1, a: randNum.nextInt(3) + 1};
         this.createWarrior(this.villainPicks.h);
         this.createWeapon(this.villainPicks.w);
         this.createArmour(this.villainPicks.a);
@@ -168,15 +172,15 @@ class Battle {
 
         // 3D: both fighters step into the arena (hero id 0-2, villain id 3-5)
         this.engine.setMode(1);
-        this.engine.setFighter(0, this.picks.h - 1, this.picks.w - 1, this.picks.a - 1);
-        this.engine.setFighter(1, 3 + this.villainPicks.h - 1, this.villainPicks.w - 1, this.villainPicks.a - 1);
+        this.engine.setFighter(0, this.HERO_IDS[this.picks.h - 1], this.picks.w - 1, this.picks.a - 1);
+        this.engine.setFighter(1, this.VILLAIN_IDS[this.villainPicks.h - 1], this.villainPicks.w - 1, this.villainPicks.a - 1);
         this.engine.setVisible(0, true);
         this.engine.setVisible(1, true);
 
         // each character has his own battle music
         this.audio.unlock();
-        this.audio.playTheme(this.picks.h - 1);
-        this.audio.sting(3 + this.villainPicks.h - 1);
+        this.audio.playTheme(this.HERO_IDS[this.picks.h - 1]);
+        this.audio.sting(this.VILLAIN_IDS[this.villainPicks.h - 1]);
 
         ink.newBattle();
         ink.stats(this.hero, this.hWeapon, this.hArmour, this.villain, this.vWeapon, this.vArmour,
@@ -230,7 +234,7 @@ class Battle {
         }
         ink.turnHeader(attacker.getType(), isH);
         ink.attackAnnounce(attacker.getType(), aWeapon.getType(), attackChoice, isH);
-        if (!isH) this.audio.sting(3 + this.villainPicks.h - 1);
+        if (!isH) this.audio.sting(this.VILLAIN_IDS[this.villainPicks.h - 1]);
 
         // the game rules decide what happens...
         const rawDamage = aWeapon.strike(attacker, aArmour, attackChoice);
@@ -314,23 +318,10 @@ class Battle {
     } // resetGame()
 
     static createWarrior(choice) {
-        switch (choice) {
-            case 1: // captain america / red skull
-                if (this.isHeroTurn) this.hero = new CaptainAmerica();
-                else this.villain = new RedSkull();
-                break;
-            case 2: // hulk / thanos
-                if (this.isHeroTurn) this.hero = new Hulk();
-                else this.villain = new Thanos();
-                break;
-            case 3: // spider-man / loki
-                if (this.isHeroTurn) this.hero = new SpiderMan();
-                else this.villain = new Loki();
-                break;
-            default:
-                // oops
-                break;
-        } // switch
+        // hero menu: 1-8, villain menu: 1-8 (the list order matches the menu cards)
+        if (choice < 1 || choice > this.HEROES.length) return; // oops
+        if (this.isHeroTurn) this.hero = new this.HEROES[choice - 1]();
+        else this.villain = new this.VILLAINS[choice - 1]();
     } // createWarrior()
 
     static createWeapon(choice) {

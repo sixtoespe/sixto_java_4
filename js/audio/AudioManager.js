@@ -29,7 +29,7 @@ function noteToMidi(token) {
 function midiToHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 // #endregion
 
-// #region Theme data (one tune per character: 0 Cap, 1 Hulk, 2 Spidey, 3 Skull, 4 Thanos, 5 Loki)
+// #region Theme data (one tune per character: 0 Cap, 1 Hulk, 2 Spidey, 3 Skull, 4 Thanos, 5 Loki, 6 Iron Man, 7 Thor, 8 Panther, 9 Strange, 10 Captain Marvel, 11 Ultron, 12 Hela, 13 Goblin, 14 Killmonger, 15 Venom)
 /*
    step = one 8th note, 4 bars of 8 steps = 32 steps per loop.
    prog = chord root (midi) + quality for each bar (used for bass + arpeggio).
@@ -52,7 +52,37 @@ const THEMES = [
     lead: 'c4 - - - eb4 - g4 -   ab4 - - - g4 - eb4 -   bb4 - - - d5 - bb4 -   c5 - g4 - eb4 - c4 -' },
   { name: 'Glorious Purpose', bpm: 140, duty: 0.25, arpDuty: 0.125, drum: 'swing',
     prog: [[40, 'm'], [45, 'm'], [47, 'M'], [40, 'm']],
-    lead: 'e5 d#5 e5 g5 - b4 - e5   c5 b4 c5 e5 - a4 - c5   d#5 e5 f#5 d#5 - b4 - d#5   e5 - g5 - e5 d#5 e5 -' }
+    lead: 'e5 d#5 e5 g5 - b4 - e5   c5 b4 c5 e5 - a4 - c5   d#5 e5 f#5 d#5 - b4 - d#5   e5 - g5 - e5 d#5 e5 -' },
+  { name: 'Arc Reactor Rock', bpm: 146, duty: 0.25, arpDuty: 0.125, drum: 'stomp',
+    prog: [[45,'m'],[41,'M'],[43,'M'],[45,'m']],
+    lead: 'a4 . a4 c5 - e5 - d5   c5 . c5 d5 - f5 - e5   d5 . d5 e5 - g5 - e5   a4 c5 e5 a5 - e5 c5 a4' },
+  { name: 'Thunder God Anthem', bpm: 126, duty: 0.5, arpDuty: 0.125, drum: 'march',
+    prog: [[50,'M'],[47,'m'],[43,'M'],[45,'M']],
+    lead: 'd5 - a4 - d5 - f#5 -   e5 - b4 - d5 - e5 -   d5 - b4 - g4 - b4 d5   e5 - c#5 - a4 - a4 .' },
+  { name: 'Wakanda Drums', bpm: 120, duty: 0.25, arpDuty: 0.125, drum: 'swing',
+    prog: [[43,'m'],[39,'M'],[41,'M'],[43,'m']],
+    lead: 'g4 . bb4 . d5 - c5 bb4   g4 . bb4 . eb5 - d5 c5   f4 . a4 . c5 - bb4 a4   g4 - d5 - bb4 - g4 .' },
+  { name: 'Mystic Arts', bpm: 118, duty: 0.125, arpDuty: 0.5, drum: 'slow',
+    prog: [[38,'m'],[46,'M'],[41,'M'],[45,'M']],
+    lead: 'd5 e5 f5 a5 g5 f5 e5 d5   bb4 c5 d5 f5 e5 d5 c5 bb4   a4 c5 f5 a5 g5 f5 c5 a4   e5 f5 g5 e5 a5 - . .' },
+  { name: 'Higher Further Faster', bpm: 152, duty: 0.5, arpDuty: 0.125, drum: 'march',
+    prog: [[52,'M'],[45,'m'],[47,'M'],[52,'M']],
+    lead: 'e5 g#5 b5 g#5 e5 g#5 b5 e6   c#5 e5 a5 e5 c#5 e5 a5 c#6   b4 d#5 f#5 b5 f#5 d#5 b4 d#5   e5 - g#5 - b5 - . .' },
+  { name: 'Age of Machines', bpm: 130, duty: 0.125, arpDuty: 0.5, drum: 'stomp',
+    prog: [[37,'m'],[33,'M'],[35,'M'],[37,'m']],
+    lead: 'c#5 . c#5 e5 - c#5 b4 .   a4 . a4 c#5 - a4 g#4 .   b4 . b4 d#5 - b4 a#4 .   c#5 e5 g#5 e5 c#5 - . .' },
+  { name: 'Goddess of Death', bpm: 100, duty: 0.5, arpDuty: 0.125, drum: 'slow',
+    prog: [[41,'m'],[37,'M'],[44,'M'],[41,'m']],
+    lead: 'f4 - c5 - ab4 - f4 -   db5 - c5 - ab4 - db4 .   eb5 - db5 - c5 - eb4 -   f4 - ab4 - c5 - f5 -' },
+  { name: 'Goblin Carnival', bpm: 170, duty: 0.25, arpDuty: 0.125, drum: 'swing',
+    prog: [[45,'m'],[40,'M'],[45,'m'],[40,'M']],
+    lead: 'a4 c5 a4 c5 e5 c5 e5 c5   b4 d5 b4 d5 g#5 d5 g#5 d5   a4 c5 e5 a5 e5 c5 a4 .   e5 d5 c5 b4 a4 - . .' },
+  { name: 'Throne of Vengeance', bpm: 96, duty: 0.25, arpDuty: 0.125, drum: 'slow',
+    prog: [[35,'m'],[31,'M'],[38,'M'],[35,'m']],
+    lead: 'b4 - d5 - f#5 - e5 d5   b4 - d5 - g5 - f#5 e5   d5 - f#5 - a5 - f#5 d5   b4 - . - d5 - b4 .' },
+  { name: 'We Are Venom', bpm: 108, duty: 0.125, arpDuty: 0.25, drum: 'stomp',
+    prog: [[40,'m'],[36,'M'],[43,'M'],[40,'m']],
+    lead: 'e4 . e4 g4 - e4 . b3   c4 . c4 e4 - c4 . g3   g4 . g4 b4 - g4 . d4   e4 g4 b4 e5 - b4 g4 e4' }
 ];
 
 const DRUMS = {

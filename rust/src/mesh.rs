@@ -27,6 +27,7 @@ pub const M_TORUS: usize = 6;   // thick torus, radius 1
 pub const M_STAR: usize = 7;    // five point star in the XY plane
 pub const M_HEX: usize = 8;     // hexagon plate (cylinder with 6 sides)
 pub const M_BOXY: usize = 9;    // sharper box (exponent 8) for armour plates
+pub const M_TAPER: usize = 11;  // cylinder y 0..1, narrower at the bottom (r 0.78 -> 1.0): torso / waist
 pub const M_WIRE: usize = 10;   // very thin torus for glowing floor lines
 
 fn addv(x: f32, y: f32, z: f32, nx: f32, ny: f32, nz: f32) -> usize {
@@ -231,4 +232,5 @@ pub fn build_meshes() {
     i0 = begin(); gen_cyl(6, 0.0, 1.0, 1.0, 1.0, true, true); finish(i0);         // 8 hex plate
     i0 = begin(); gen_sphere(24, 16, 8); finish(i0);                              // 9 sharp box
     i0 = begin(); gen_torus(96, 5, 0.012); finish(i0);                            // 10 wire ring
+    i0 = begin(); gen_cyl(28, 0.0, 1.0, 0.78, 1.0, true, true); finish(i0);       // 11 taper
 }
