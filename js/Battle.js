@@ -87,6 +87,10 @@ class Battle {
         };
         document.querySelector('#end').onclick = e => {
             if (e.target.id === 'again') this.playAgain();
+            if (e.target.id === 'quit') this.quit();
+        };
+        document.querySelector('#bye').onclick = e => {
+            if (e.target.id === 'back') { document.querySelector('#bye').hidden = true; this.engine.paused = false; this.playAgain(); }
         };
 
         // start the 3D engine
@@ -273,6 +277,13 @@ class Battle {
         if (this.gameOver) this.engine.setVictory(aSlot);
         this.isHeroTurn = !this.isHeroTurn;
     } // takeTurn()
+
+    // quit: stop the music, pause the 3D engine and say goodbye
+    static quit() {
+        this.audio.stopMusic();
+        this.engine.paused = true;
+        ink.goodbye(this.winner, this.hero, this.villain);
+    } // quit()
 
     static playAgain() {
         this.picks = {h: 0, w: 0, a: 0};

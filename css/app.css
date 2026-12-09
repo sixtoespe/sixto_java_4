@@ -10,15 +10,15 @@
 
 /* #region 1. Reset & variables */
 :root {
-  --ink: #0b0812;
+  --ink: #101;
   --panel: rgba(20, 11, 30, 0.82);
-  --gold: #e8c766;
-  --gold-dark: #c9a227;
-  --cream: #f3e6c9;
-  --red: #c1121f;
-  --blue: #3b82f6;
-  --cyan: #67e8f9;
-  --green: #3ddc84;
+  --gold: #ec6;
+  --gold-dark: #ca2;
+  --cream: #eec;
+  --red: #b12;
+  --blue: #38e;
+  --cyan: #6ef;
+  --green: #4d8;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -47,8 +47,8 @@ h2 {
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  --sky1: #0b0812; --sky2: #180f28; --sky3: #2a1b40;
-  --sil: #112244; --accent: #e8c766; --mist: 20,16,28;
+  --sky1: #101; --sky2: #112; --sky3: #224;
+  --sil: #124; --accent: #ec6; --mist: 20,16,28;
   background: linear-gradient(to bottom, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%);
   transition: background 0.8s;
 }
@@ -105,7 +105,7 @@ h2 {
 .orb .wax { position: absolute; bottom: 0; width: 100%; height: 26px; background: var(--cream); border-radius: 2px; }
 .orb .flame {
   position: absolute; top: -10px; left: 50%; width: 8px; height: 14px; transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, #fff4cf 0%, var(--accent) 55%, transparent 80%);
+  background: radial-gradient(ellipse at center, #fec 0%, var(--accent) 55%, transparent 80%);
   border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
   box-shadow: 0 0 12px 4px var(--accent);
   animation: flicker 2.2s ease-in-out infinite;
@@ -113,7 +113,7 @@ h2 {
 .orb.firefly, .orb.ember, .orb.shard, .orb.lantern { height: 14px; width: 14px; }
 .orb.firefly .flame, .orb.ember .flame { top: 0; border-radius: 50%; width: 6px; height: 6px; }
 .orb.shard .flame { top: 0; width: 8px; height: 18px; border-radius: 2px; transform: translateX(-50%) rotate(25deg); background: linear-gradient(var(--cream), var(--accent)); }
-.orb.lantern .flame { top: 0; width: 12px; height: 16px; border-radius: 3px; background: radial-gradient(ellipse at center, #fff4cf, var(--accent)); }
+.orb.lantern .flame { top: 0; width: 12px; height: 16px; border-radius: 3px; background: radial-gradient(ellipse at center, #fec, var(--accent)); }
 @keyframes candleFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-16px); }
@@ -156,7 +156,7 @@ h2 {
 #sceneBar::before { content: "Scenario"; font-family: "Cinzel", serif; font-size: 0.75rem; color: var(--gold); margin-right: 4px; }
 .sceneChip {
   width: 38px; height: 38px; border-radius: 50%;
-  border: 2px solid #6a5a2a; background: rgba(20, 11, 30, 0.8);
+  border: 2px solid #652; background: rgba(20, 11, 30, 0.8);
   font-size: 1.15rem; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 .sceneChip:hover { transform: translateY(-2px); border-color: var(--gold); }
@@ -169,7 +169,7 @@ h2 {
   transition: background 0.2s, transform 0.15s;
 }
 .toolBtn:hover { background: rgba(70, 45, 100, 0.95); transform: translateY(-1px); }
-.toolBtn[aria-pressed="false"] { opacity: 0.6; border-color: #6a4a4a; text-decoration: line-through; }
+.toolBtn[aria-pressed="false"] { opacity: 0.6; border-color: #644; text-decoration: line-through; }
 /* #endregion */
 
 /* #region 4. Layout */
@@ -218,15 +218,15 @@ h2 {
   padding: 6px 10px 7px;
 }
 .hudCard.hero { left: 10px; }
-.hudCard.villain { right: 10px; text-align: right; border-color: #8b1e1e; }
+.hudCard.villain { right: 10px; text-align: right; border-color: #822; }
 .nm { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.05rem; color: var(--cream); }
 .bar { height: 13px; background: rgba(0, 0, 0, 0.6); border: 2px solid var(--cream); border-radius: 8px; overflow: hidden; margin: 3px 0; }
 .villain .bar i { margin-left: auto; }
 .bar i { display: block; height: 100%; width: 100%; background: var(--green); transition: width 0.7s; }
-.bar i.mid { background: #ffd23f; } .bar i.low { background: #ff4d4d; }
+.bar i.mid { background: #fc4; } .bar i.low { background: #f55; }
 .bar.ar { height: 9px; } .bar.ar i { background: var(--cyan); }
-.nums { font-size: 0.78rem; color: #d8d0ee; line-height: 1.2; }
-.chips { font-size: 0.74rem; color: #b9a8d8; }
+.nums { font-size: 0.78rem; color: #dce; line-height: 1.2; }
+.chips { font-size: 0.74rem; color: #bad; }
 #roundBanner {
   position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
   text-align: center; font-family: "Cinzel", serif; font-weight: 700; font-size: 1.15rem; color: var(--gold);
@@ -254,7 +254,7 @@ h2 {
 #pick { margin-top: 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .card {
-  background: var(--panel); border: 2px solid #6a5a2a; border-radius: 12px;
+  background: var(--panel); border: 2px solid #652; border-radius: 12px;
   padding: 8px; text-align: center; cursor: pointer; color: inherit; font: inherit;
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
@@ -263,16 +263,16 @@ h2 {
 .card.on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(232, 199, 102, 0.35), 0 0 22px rgba(232, 199, 102, 0.55); background: rgba(70, 45, 100, 0.9); }
 .card svg { width: 100%; height: 120px; }
 .card b { display: block; font-family: "Cinzel", serif; font-size: 0.95rem; }
-.card small { color: #bfaedd; }
+.card small { color: #bad; }
 #go {
   display: block; margin: 22px auto 6px; padding: 12px 38px;
   font-family: "Cinzel Decorative", serif; font-size: 1.35rem; font-weight: 700;
-  color: var(--cream); background: linear-gradient(#a3151f, #6e0c14);
+  color: var(--cream); background: linear-gradient(#a12, #611);
   border: 3px solid var(--gold); border-radius: 10px; cursor: pointer;
-  box-shadow: 0 5px 0 #3a0508, 0 0 20px rgba(201, 162, 39, 0.35);
+  box-shadow: 0 5px 0 #300, 0 0 20px rgba(201, 162, 39, 0.35);
 }
 #go:hover:not(:disabled) { filter: brightness(1.15); }
-#go:disabled { background: #3a3550; border-color: #6a6485; box-shadow: none; cursor: not-allowed; font-size: 1rem; }
+#go:disabled { background: #335; border-color: #668; box-shadow: none; cursor: not-allowed; font-size: 1rem; }
 /* #endregion */
 
 /* #region 7. Controls */
@@ -281,7 +281,7 @@ h2 {
   padding: 11px 22px; font-family: "Cinzel", serif; font-weight: 700; font-size: 1rem;
   color: var(--ink); background: linear-gradient(var(--gold), var(--gold-dark));
   border: 2px solid var(--cream); border-radius: 10px; cursor: pointer;
-  box-shadow: 0 4px 0 #6a5a2a; transition: transform 0.1s;
+  box-shadow: 0 4px 0 #652; transition: transform 0.1s;
 }
 #ctrl button:hover:not(:disabled) { transform: translateY(-2px); }
 #ctrl button small { display: block; font-family: "EB Garamond", serif; font-weight: 400; font-size: 0.75rem; }
@@ -299,10 +299,10 @@ h2 {
 #journal h2 { margin: 10px 0 8px; text-align: center; border-bottom: 1px solid rgba(201, 162, 39, 0.4); padding-bottom: 8px; }
 #log { flex: 1; overflow-y: auto; font-size: 0.95rem; padding-right: 4px; }
 #log p { margin: 0 0 6px; padding: 4px 8px; border-left: 3px solid #555; background: rgba(255, 255, 255, 0.03); border-radius: 0 6px 6px 0; animation: logIn 0.35s; }
-#log .h { border-color: var(--cyan); color: #c8f4ff; }
-#log .v { border-color: #ff6b6b; color: #ffc4c4; }
-#log .a { border-color: #c17bff; color: #e5c4ff; }
-#log .m { border-color: var(--gold); color: #ffe9a8; }
+#log .h { border-color: var(--cyan); color: #cef; }
+#log .v { border-color: #f66; color: #fcc; }
+#log .a { border-color: #b7f; color: #dcf; }
+#log .m { border-color: var(--gold); color: #fea; }
 #log .r { border: none; background: none; text-align: center; font-family: "Cinzel", serif; color: var(--gold); margin-top: 10px; letter-spacing: 0.1em; }
 @keyframes logIn { from { opacity: 0; transform: translateX(14px); } }
 /* #endregion */
@@ -315,19 +315,19 @@ h2 {
 }
 #end h2 { font-family: "Cinzel Decorative", serif; font-size: clamp(3rem, 10vw, 6rem); margin: 0; text-shadow: 0 0 30px currentColor; }
 #end .win { color: var(--gold); }
-#end .lose { color: #ff4d5a; }
+#end .lose { color: #f55; }
 #end p { font-size: 1.3rem; margin: 0; }
 #end button {
   padding: 13px 34px; font-family: "Cinzel", serif; font-weight: 700; font-size: 1.2rem;
   color: var(--ink); background: linear-gradient(var(--gold), var(--gold-dark));
-  border: 3px solid var(--cream); border-radius: 12px; cursor: pointer; box-shadow: 0 5px 0 #6a5a2a;
+  border: 3px solid var(--cream); border-radius: 12px; cursor: pointer; box-shadow: 0 5px 0 #652;
 }
-#end small { display: block; color: #bfaedd; margin-top: 8px; }
+#end small { display: block; color: #bad; margin-top: 8px; }
 @keyframes fadeIn { from { opacity: 0; } }
 /* #endregion */
 
 /* #region 10. Footer & responsive */
-footer { position: relative; z-index: 2; text-align: center; padding: 14px; font-size: 0.85rem; color: #bfaedd; border-top: 1px solid rgba(201, 162, 39, 0.35); background: rgba(11, 8, 18, 0.7); }
+footer { position: relative; z-index: 2; text-align: center; padding: 14px; font-size: 0.85rem; color: #bad; border-top: 1px solid rgba(201, 162, 39, 0.35); background: rgba(11, 8, 18, 0.7); }
 .gold { color: var(--gold); }
 @media (max-width: 1000px) {
   #game { grid-template-columns: 1fr; }
@@ -341,4 +341,20 @@ footer { position: relative; z-index: 2; text-align: center; padding: 14px; font
   #sceneBar::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* #endregion */
+
+/* #region 11. Goodbye screen (quit) */
+#bye {
+  position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; gap: 14px; text-align: center;
+  background: #101; padding: 20px; animation: fadeIn 0.6s;
+}
+#bye h2 { font-family: "Cinzel Decorative", serif; font-size: clamp(2.2rem, 7vw, 4.5rem); margin: 0; color: var(--gold); }
+#bye p { font-size: 1.3rem; margin: 0; font-style: italic; }
+#bye button {
+  justify-self: center; padding: 10px 28px; font-family: "Cinzel", serif; font-weight: 700; font-size: 1rem;
+  color: var(--cream); background: transparent; border: 2px solid var(--gold-dark); border-radius: 10px; cursor: pointer;
+}
+#bye button:hover { background: #432; }
+#end .quit { background: transparent; color: var(--cream); border: 3px solid var(--gold-dark); box-shadow: none; margin-left: 10px; }
+#end .quit:hover { background: #432; }
 /* #endregion */

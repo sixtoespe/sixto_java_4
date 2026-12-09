@@ -168,7 +168,16 @@ class Printer {
         this.log(won ? 'VICTORY!' : 'DEFEAT...', 'r');
         this.$('#end').innerHTML = `<h2 class="${won ? 'win' : 'lose'}">${won ? 'VICTORY!' : 'DEFEAT'}</h2>
           <p>${w.getType()} defeated ${won ? villain.getType() : hero.getType()}!<br><i>"${w.getCatchphrase()}"</i></p>
-          <div><button id="again">Play again</button><small>You will get a brand new background. You can also pick a scenario at the top.</small></div>`;
+          <div><button id="again">Play again</button><button id="quit" class="quit">Quit</button><small>You will get a brand new background. You can also pick a scenario at the top.</small></div>`;
         this.$('#end').hidden = false;
     } // thankYou()
+
+    // the quit screen: a thank-you message with a way back in
+    goodbye(winner, hero, villain) {
+        this.$('#end').hidden = true;
+        this.$('#bye').innerHTML = `<h2>Thanks for playing!</h2>
+          <p>${winner === 'Hero' ? hero.getType() + ' saved the day.' : 'Next time the heroes will win.'}</p>
+          <p>Marvel Warsim 3D</p><button id="back">Back to the game</button>`;
+        this.$('#bye').hidden = false;
+    } // goodbye()
 } // class
